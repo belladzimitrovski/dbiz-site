@@ -396,7 +396,7 @@ p { text-wrap: pretty; }
         <li>הם רואים שעוני יוקרה. אתם רואים את הזמן נוזל בין האצבעות.</li>
       </ul>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-ink">קבעו פגישת אפיון</a>
+        <a href="#contact" class="btn btn-ink">קבעו פגישת היכרות</a>
         <a href="#point" class="btn btn-line">מה אתם רואים?</a>
       </div>
     </div>
@@ -500,7 +500,7 @@ p { text-wrap: pretty; }
     </div>
     <div class="cta-row rv">
       <p class="slogan">דיביז. העסק עובד - <span class="marker">נקודה!</span></p>
-      <a href="#contact" class="btn btn-ink">קבעו פגישת אפיון</a>
+      <a href="#contact" class="btn btn-ink">קבעו פגישת היכרות</a>
     </div>
   </div>
 </section>
@@ -815,7 +815,22 @@ p { text-wrap: pretty; }
     if (!visible || !ctx) return;
     ctx.clearRect(0, 0, W, W);
     const tt = now / 1000;
+    /* the watch hands are drawn last, so the dial dots never sit on top of them as they turn */
+    const hands = [];
     for (const p of P) {
+      if (p.h) { hands.push(p); continue; }
+      drawP(p, now, tt);
+    }
+    for (const p of hands) drawP(p, now, tt);
+    if (!reduce) {
+      const fa = Math.min(1, Math.max(0, (now - tStart - DUR - 250) / 500));
+      if (fa > 0 && curScene >= 0) drawFx(curScene, now, fa);
+      const pa = 1 - (now - switchAt) / 350;
+      if (pa > 0 && prevScene >= 0 && prevScene !== curScene) drawFx(prevScene, now, pa);
+    }
+  }
+  function drawP(p, now, tt) {
+    {
       let t = Math.min(Math.max((now - tStart - p.dl) / DUR, 0), 1), e = ease(t), u = 1 - e;
       p.x = u * u * p.fx + 2 * u * e * p.mx + e * e * p.tx;
       p.y = u * u * p.fy + 2 * u * e * p.my + e * e * p.ty;
@@ -826,19 +841,13 @@ p { text-wrap: pretty; }
         const a = Math.max(0, now - tStart - p.dl - DUR) / (p.h === 2 ? 2200 : 14000) * 6.283, ca = Math.cos(a), sa = Math.sin(a), dx = p.x - 300, dy = p.y - 270;
         p.rx = 300 + dx * ca - dy * sa; p.ry = 270 + dx * sa + dy * ca;
       }
-      if (p.r < 0.3) continue;
+      if (p.r < 0.3) return;
       let tx = 0, ty = 0;
       if (mouse && !reduce) { const dx = p.rx - mouse.x, dy = p.ry - mouse.y, d = Math.hypot(dx, dy); if (d < 80 && d > 0.1) { const f = (80 - d) / 80 * 26; tx = dx / d * f; ty = dy / d * f; } }
       p.ox += (tx - p.ox) * 0.12; p.oy += (ty - p.oy) * 0.12;
       const br = reduce ? 1 : 1 + 0.07 * Math.sin(tt * 1.7 + p.tx * 0.03 + p.ty * 0.021);
       ctx.fillStyle = `rgb(${p.c[0] | 0},${p.c[1] | 0},${p.c[2] | 0})`;
       ctx.beginPath(); ctx.arc(((p.rx + p.ox - 300) * Z + 300) * k, ((p.ry + p.oy - 300) * Z + 300) * k, p.r * br * k * Z, 0, 6.283); ctx.fill();
-    }
-    if (!reduce) {
-      const fa = Math.min(1, Math.max(0, (now - tStart - DUR - 250) / 500));
-      if (fa > 0 && curScene >= 0) drawFx(curScene, now, fa);
-      const pa = 1 - (now - switchAt) / 350;
-      if (pa > 0 && prevScene >= 0 && prevScene !== curScene) drawFx(prevScene, now, pa);
     }
   }
 
