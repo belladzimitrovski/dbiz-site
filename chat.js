@@ -21,6 +21,7 @@
       cta: true },
   ];
   const HELLO = 'היי! אני הרובוט של DBIZ 😊\nעל מה תרצו לשאול?';
+  const RESEND_URL = '/.netlify/functions/contact';
   const MAIL_URL = 'https://formsubmit.co/ajax/b7101136@gmail.com';
   const WEBHOOK_URL = 'https://hook.eu2.make.com/0fw2nh2spvtsxqtujz3ph4hrm9rum67z';
   const ROBOT = 'img/robot-hello-3d.png';
@@ -146,8 +147,11 @@
       const sendBtn = f.querySelector('button'); sendBtn.disabled = true; sendBtn.textContent = 'שולח...';
       const bot = f.elements.website.value !== '';
       const check = (r) => { if (!r.ok) throw new Error(r.status); };
-      const toMail = bot ? Promise.resolve() : fetch(MAIL_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      const viaFormSubmit = () => fetch(MAIL_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ 'שם': name, 'טלפון': phone, 'מייל': email, 'השאלה': question || '-', _subject: 'שאלה מהצ\'אט באתר: ' + name, _template: 'table', _captcha: 'false', _replyto: email }) }).then(check);
+      // email goes through Resend (our Netlify Function); FormSubmit only if that fails
+      const toMail = bot ? Promise.resolve() : fetch(RESEND_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, email, message: question, source: 'DBIZ Chat' }) }).then(check).catch(() => viaFormSubmit());
       const toMake = bot ? Promise.resolve() : fetch(WEBHOOK_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, email, message: question, source: 'DBIZ Chat', submittedAt: new Date().toISOString(), website: '' }) }).then(check);
       const res = await Promise.allSettled([toMail, toMake]);
