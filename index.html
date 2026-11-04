@@ -965,10 +965,10 @@ p { text-wrap: pretty; }
     // the spam trap is filled only by bots: show them "sent" and send nothing
     const isBot = f['website'].value !== '';
     const toMail = isBot ? Promise.resolve() : fetch(MAIL_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ 'שם': name, 'טלפון': phone, 'מייל': email || '-', 'מה קורה בעסק': message || '-', _subject: 'פנייה חדשה מהאתר: ' + name, _template: 'table', _captcha: 'false', ...(email ? { _replyto: email } : {}) }),
     }).then(check('mail'));
-    const toMake = isBot ? Promise.resolve() : fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, email, message, source: 'DBIZ Landing Page', submittedAt: new Date().toISOString(), website: f['website'].value }) }).then(check('make'));
+    const toMake = isBot ? Promise.resolve() : fetch(WEBHOOK_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, email, message, source: 'DBIZ Landing Page', submittedAt: new Date().toISOString(), website: f['website'].value }) }).then(check('make'));
     const res = await Promise.allSettled([toMail, toMake]);
     res.filter((r) => r.status === 'rejected').forEach((r) => console.warn(r.reason));
     if (res.every((r) => r.status === 'rejected')) {

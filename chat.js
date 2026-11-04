@@ -146,9 +146,9 @@
       const sendBtn = f.querySelector('button'); sendBtn.disabled = true; sendBtn.textContent = 'שולח...';
       const bot = f.elements.website.value !== '';
       const check = (r) => { if (!r.ok) throw new Error(r.status); };
-      const toMail = bot ? Promise.resolve() : fetch(MAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      const toMail = bot ? Promise.resolve() : fetch(MAIL_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ 'שם': name, 'טלפון': phone, 'מייל': email, 'השאלה': question || '-', _subject: 'שאלה מהצ\'אט באתר: ' + name, _template: 'table', _captcha: 'false', _replyto: email }) }).then(check);
-      const toMake = bot ? Promise.resolve() : fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const toMake = bot ? Promise.resolve() : fetch(WEBHOOK_URL, { signal: AbortSignal.timeout(12000), method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, phone, email, message: question, source: 'DBIZ Chat', submittedAt: new Date().toISOString(), website: '' }) }).then(check);
       const res = await Promise.allSettled([toMail, toMake]);
       if (res.every((r) => r.status === 'rejected')) {
