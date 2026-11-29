@@ -230,8 +230,7 @@ p { text-wrap: pretty; }
 #testimonials { padding-block: clamp(44px, 7vh, 80px); }
 .t-grid { align-items: center; }
 .t-head h2 { font-size: clamp(1.8rem, min(3vw, 4.6vh), 2.7rem); }
-.t-count { font-family: var(--display); font-size: 1.05rem; color: var(--teal-light); margin-top: clamp(14px, 3vh, 26px); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
-.t-ctrl { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.t-ctrl { display: flex; align-items: center; gap: 12px; margin-top: clamp(22px, 4vh, 40px); }
 .t-ctrl button { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--paper); background: transparent; color: var(--paper); cursor: pointer; display: grid; place-items: center; transition: background 0.2s, color 0.2s; }
 .t-ctrl button:hover { background: var(--paper); color: var(--ink); }
 .t-ctrl svg { width: 22px; height: 22px; }
@@ -322,7 +321,7 @@ p { text-wrap: pretty; }
   .t-head .eyebrow { display: none; }
   .t-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
   .t-head h2 { width: 100%; font-size: 1.55rem; }
-  .t-count, .t-ctrl, .t-dots { margin-top: 0; }
+  .t-ctrl, .t-dots { margin-top: 0; }
   .t-ctrl button { width: 40px; height: 40px; }
   .t-dots { width: 100%; }
   .t-stage::before { font-size: 5rem; top: -0.28em; }
@@ -572,7 +571,6 @@ p { text-wrap: pretty; }
     <div class="t-head rv">
       <p class="eyebrow">המלצות</p>
       <h2>מה הניקוד שהלקוחות שלי מפרגנים לי?</h2>
-      <p class="t-count" id="tCount" aria-live="polite">01 / 10</p>
       <div class="t-ctrl">
         <button type="button" id="tPrev" aria-label="המלצה קודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" id="tNext" aria-label="המלצה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -586,10 +584,10 @@ p { text-wrap: pretty; }
       <figure class="tq"><blockquote>התרשמתי מאוד מחדות וזריזות המחשבה של בלי. היא הבינה במהירות את הצרכים המדויקים של העסק והציעה פתרונות יצירתיים וקולעים.<br>בזכות המערכת שהיא הקימה לנו, יחד עם האוטומציות שחיברה אליה, חוויית העובדים והלקוחות השתפרה פלאים והעסק קפץ קדימה...<br>היא מקצועית, זמינה וסבלנית -<br>מומלצת בחום!!!</blockquote><footer><span class="logo"><img src="img/client-schwartz.png" alt=""></span><span class="who"><b>גב' קפלן</b><span>מנהלת סניף שוורץ תכשיטים</span></span></footer></figure>
       <figure class="tq"><blockquote>מייד בפגישה הראשונה שלנו עם בלי, הבנו שאנחנו לקראת שינוי - אבל לא ידענו עד כמה היא תהיה משמעותית...<br>המערכת והאוטומציות שבלי בנתה עבורנו סידרו לנו את כל הנתונים בצורה מדהימה, ויותר מהכול - סידרו לנו את הראש.<br>עד עכשיו התנהלנו עם טבלאות אקסל שונות ומשונות, וכעת, בבת אחת הכול מאורגן לנו במערכת אחת נוחה ומסודרת.<br>החל מהרשמת תלמידים ועד ניהול תרומות ועוד כמה עניינים באמצע - פשוט לחלק לחיים של לפני ואחרי.<br>תודה רבה על הכול!</blockquote><footer><span class="logo"><img src="img/client-heichal-yosef.png" alt=""></span><span class="who"><b>ישיבת היכל יוסף</b><span>ישיבה לצעירים</span></span></footer></figure>
       <figure class="tq"><blockquote>בלי<br>את אלופה!!<br>חיפשתי המון פתרון לקבלות דיגיטליות ולא רציתי להכניס בשביל זה אינטרנט<br>ואז הגעת עם פיתרון כ״כ נח וקל לתפעול<br>תודה רבה רבה</blockquote><footer><span class="logo"><img src="img/client-brush.png" alt=""></span><span class="who"><b>BRUSH</b><span>עיצוב | עימוד | מיתוג</span></span></footer></figure>
-      <figure class="tq"><blockquote>את אלופה!!!!<br>את לא מבינה איך אני מרוצה ממך<br>יש בך משהו אלוף, שמצליח הכל!!!<br>גמישות, הבנה, התאמה אישית מושלמת<br>למרות שזה יכול להיות קצת מעצבן לפעמים....<br>תשלחי אלי את כל מי שצריך המלצות</blockquote><footer><span class="anon"></span><span class="who"><span>לקוחה מרוצה</span></span></footer></figure>
-      <figure class="tq"><blockquote>מצטרפת להמלצות!<br>בלי אלופה !<br>יצירתית, פותחת את הראש לצרכים האמיתיים של העסק ומבינה עניין במהירות.</blockquote><footer><span class="anon"></span><span class="who"><span>לקוחה מרוצה</span></span></footer></figure>
-      <figure class="tq"><blockquote>מצטרפת להמלצה על בלי.<br>היא אלופה שאין דברים כאלה - עזרה לי לבנות מערכת מורכבת עם אינספור נוסחאות. היא אחת ויחידה! רק אל תיקחו לי אותה :)</blockquote><footer><span class="anon"></span><span class="who"><span>לקוחה מרוצה</span></span></footer></figure>
-      <figure class="tq"><blockquote>ממליצה בחום על בלי. השירות שלה ממש הציל אותי בפרויקט מורכב שביצעתי ללקוח. בלי מסבירה בבהירות וברהיטות, מונחת עמוק בעולם הדיגיטל ומעודכנת בכל פיצ'ר חדשני שיצא לשוק. היא עשתה לי סדר בכל הלוגיקות והאפשרויות ונתנה שירות מעל ומעבר. ובמילה אחת: תפנו אליה - לא תתחרטו.</blockquote><footer><span class="anon"></span><span class="who"><span>לקוחה מרוצה</span></span></footer></figure>
+      <figure class="tq"><blockquote>את אלופה!!!!<br>את לא מבינה איך אני מרוצה ממך<br>יש בך משהו אלוף, שמצליח הכל!!!<br>גמישות, הבנה, התאמה אישית מושלמת<br>למרות שזה יכול להיות קצת מעצבן לפעמים....<br>תשלחי אלי את כל מי שצריך המלצות</blockquote><footer><span class="anon"></span><span class="who"><b>ב. ט.</b></span></footer></figure>
+      <figure class="tq"><blockquote>מצטרפת להמלצות!<br>בלי אלופה !<br>יצירתית, פותחת את הראש לצרכים האמיתיים של העסק ומבינה עניין במהירות.</blockquote><footer><span class="anon"></span><span class="who"><b>מ. ל.</b></span></footer></figure>
+      <figure class="tq"><blockquote>מצטרפת להמלצה על בלי.<br>היא אלופה שאין דברים כאלה - עזרה לי לבנות מערכת מורכבת עם אינספור נוסחאות. היא אחת ויחידה! רק אל תיקחו לי אותה :)</blockquote><footer><span class="anon"></span><span class="who"><b>ח. ש.</b></span></footer></figure>
+      <figure class="tq"><blockquote>ממליצה בחום על בלי. השירות שלה ממש הציל אותי בפרויקט מורכב שביצעתי ללקוח. בלי מסבירה בבהירות וברהיטות, מונחת עמוק בעולם הדיגיטל ומעודכנת בכל פיצ'ר חדשני שיצא לשוק. היא עשתה לי סדר בכל הלוגיקות והאפשרויות ונתנה שירות מעל ומעבר. ובמילה אחת: תפנו אליה - לא תתחרטו.</blockquote><footer><span class="anon"></span><span class="who"><b>ב. מ.</b></span></footer></figure>
     </div>
   </div>
   <div class="ht ht-bottom" data-color="#14211f"></div>
@@ -940,13 +938,12 @@ p { text-wrap: pretty; }
   addEventListener('resize', () => { hTo = spot(words[hw]); hFrom = hTo; });
 
   /* ---------- testimonials ---------- */
-  const qs = $$('.tq'), dotsEl = $('#tDots'), count = $('#tCount'); let cur = 0;
+  const qs = $$('.tq'), dotsEl = $('#tDots'); let cur = 0;
   qs.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'המלצה ' + (i + 1)); b.addEventListener('click', () => show(i)); dotsEl.appendChild(b); });
   function show(i) {
     cur = (i + qs.length) % qs.length;
     qs.forEach((q, j) => q.classList.toggle('on', j === cur));
     $$('button', dotsEl).forEach((b, j) => b.setAttribute('aria-selected', j === cur));
-    count.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(qs.length).padStart(2, '0');
   }
   show(0);
   $('#tNext').addEventListener('click', () => show(cur + 1));
