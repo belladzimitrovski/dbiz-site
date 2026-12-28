@@ -80,6 +80,9 @@ input[dir="ltr"] { text-align: right; }
 .logo-pick { display: flex; align-items: center; gap: 12px; }
 .logo-pick .thumb { width: 64px; height: 64px; border-radius: 12px; border: 1px dashed var(--line); background: var(--paper) center/contain no-repeat; display: grid; place-items: center; font-size: 0.75rem; color: var(--muted); flex: none; }
 .logo-pick .thumb.has { border-style: solid; background-color: #fff; color: transparent; }
+.up { border: 2px solid var(--teal); background: var(--teal); color: #fff; border-radius: 999px; padding: 7px 18px; font-weight: 600; cursor: pointer; margin-bottom: 4px; }
+.up:hover { background: #08585a; }
+.logo-pick .thumb { width: 76px; height: 76px; }
 .linkbtn { background: none; border: none; color: var(--teal); font-weight: 500; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; }
 .linkbtn.muted { color: var(--muted); }
 
@@ -311,29 +314,32 @@ input[dir="ltr"] { text-align: right; }
 <main class="app">
   <div class="editor">
     <section class="card">
-      <h2><span class="n">1</span>בחרו עיצוב</h2>
-      <div class="tpls" id="tpls"></div>
+      <h2><span class="n">1</span>הלוגו והצבעים שלכם</h2>
+      <div class="logo-pick">
+        <div class="thumb" id="logoThumb">לוגו</div>
+        <div>
+          <button type="button" class="up" id="logoBtn">העלאת לוגו</button>
+          <button type="button" class="linkbtn muted" id="logoDel" hidden>הסרה</button>
+          <div class="hint" id="palsHint">נציע צבעים מתוך הלוגו, כדי שההצעה תהיה בדיוק בצבעי העסק. אין לוגו? בחרו צבעים מוכנים.</div>
+        </div>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+      </div>
       <div id="palsLogoWrap" hidden>
         <div class="sub-h">צבעים מהלוגו שלכם</div>
         <div class="pals" id="palsLogo"></div>
       </div>
       <div class="sub-h" id="palsLbl">צבעים</div>
       <div class="pals" id="pals"></div>
-      <p class="hint" id="palsHint" style="margin-top:8px">💡 העלו לוגו (בשלב 2) ונציע צבעים שמתאימים בדיוק לעסק שלכם.</p>
     </section>
 
     <section class="card">
-      <h2><span class="n">2</span>פרטי העסק</h2>
+      <h2><span class="n">2</span>בחרו עיצוב</h2>
+      <div class="tpls" id="tpls"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span>פרטי העסק</h2>
       <div class="grid2">
-        <div class="full logo-pick">
-          <div class="thumb" id="logoThumb">לוגו</div>
-          <div>
-            <button type="button" class="linkbtn" id="logoBtn">העלאת לוגו</button>
-            <button type="button" class="linkbtn muted" id="logoDel" hidden>הסרה</button>
-            <div class="hint">לא חובה. PNG או JPG</div>
-          </div>
-          <input type="file" id="logoFile" accept="image/*" hidden>
-        </div>
         <label class="f">שם העסק<input data-k="biz.name" placeholder="למשל: שיפוצי כהן"></label>
         <label class="f">שם לחתימה<input data-k="biz.owner" placeholder="למשל: יוסי כהן"></label>
         <label class="f">ע.מ. / ח.פ.<input data-k="biz.id" inputmode="numeric"></label>
@@ -344,7 +350,7 @@ input[dir="ltr"] { text-align: right; }
     </section>
 
     <section class="card">
-      <h2><span class="n">3</span>למי ההצעה</h2>
+      <h2><span class="n">4</span>למי ההצעה</h2>
       <div class="grid2">
         <label class="f">שם הלקוח<input data-k="client.name" placeholder="למשל: משפחת לוי"></label>
         <label class="f">חברה (לא חובה)<input data-k="client.company"></label>
@@ -358,7 +364,7 @@ input[dir="ltr"] { text-align: right; }
     </section>
 
     <section class="card">
-      <h2><span class="n">4</span>מה מציעים</h2>
+      <h2><span class="n">5</span>מה מציעים</h2>
       <div class="items-head"><span>שם הפריט או השירות</span><span>כמות</span><span>מחיר ליח׳</span><span></span></div>
       <div class="items" id="items"></div>
       <button type="button" class="add" id="addItem">+ הוספת פריט</button>
@@ -374,7 +380,7 @@ input[dir="ltr"] { text-align: right; }
     </section>
 
     <section class="card">
-      <h2><span class="n">5</span>מילים טובות</h2>
+      <h2><span class="n">6</span>מילים טובות</h2>
       <div class="grid2">
         <label class="f full">פתיחה<textarea data-k="intro"></textarea></label>
         <label class="f full">תנאים והערות<textarea data-k="notes"></textarea></label>
@@ -558,6 +564,7 @@ input[dir="ltr"] { text-align: right; }
     logoThumb.style.backgroundImage = st.biz.logo ? `url("${st.biz.logo}")` : '';
     logoThumb.classList.toggle('has', !!st.biz.logo);
     logoDel.hidden = !st.biz.logo;
+    $('#logoBtn').textContent = st.biz.logo ? 'החלפת לוגו' : 'העלאת לוגו';
   };
   $('#logoBtn').onclick = () => logoFile.click();
   logoDel.onclick = () => { st.biz.logo = ''; st.logoPals = []; st.pal = 0; showLogo(); render(); };
@@ -628,7 +635,7 @@ input[dir="ltr"] { text-align: right; }
       PALETTES.forEach((p, j) => palsEl.appendChild(palBtn(p, st.logoPals.length + j)));
       palsLogoWrap.hidden = !st.logoPals.length;
       $('#palsLbl').textContent = st.logoPals.length ? 'או צבעים מוכנים' : 'צבעים';
-      $('#palsHint').hidden = !!st.logoPals.length || !!st.biz.logo;
+      $('#palsHint').hidden = !!st.biz.logo;
     }
     document.querySelectorAll('.pal').forEach((b) => b.classList.toggle('on', +b.dataset.i === st.pal));
   };
