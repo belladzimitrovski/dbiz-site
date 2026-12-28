@@ -313,8 +313,13 @@ input[dir="ltr"] { text-align: right; }
     <section class="card">
       <h2><span class="n">1</span>בחרו עיצוב</h2>
       <div class="tpls" id="tpls"></div>
-      <div class="sub-h">צבעים</div>
+      <div id="palsLogoWrap" hidden>
+        <div class="sub-h">צבעים מהלוגו שלכם</div>
+        <div class="pals" id="palsLogo"></div>
+      </div>
+      <div class="sub-h" id="palsLbl">צבעים</div>
       <div class="pals" id="pals"></div>
+      <p class="hint" id="palsHint" style="margin-top:8px">💡 העלו לוגו (בשלב 2) ונציע צבעים שמתאימים בדיוק לעסק שלכם.</p>
     </section>
 
     <section class="card">
@@ -436,7 +441,7 @@ input[dir="ltr"] { text-align: right; }
   const plusDays = (iso, n) => { const d = new Date(iso); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
   const blank = () => ({
-    tpl: 'modern', pal: 0,
+    tpl: 'modern', pal: 0, logoPals: [],
     biz: { name: '', owner: '', id: '', phone: '', email: '', address: '', logo: '' },
     client: { name: '', company: '', phone: '', email: '' },
     meta: { subject: '', date: today(), valid: plusDays(today(), 30), number: '1001' },
@@ -454,8 +459,82 @@ input[dir="ltr"] { text-align: right; }
     const b = blank();
     st = Object.assign(b, saved, { biz: { ...b.biz, ...(saved.biz || {}) } });
     if (!TEMPLATES.some((t) => t.id === st.tpl)) st.tpl = 'modern';
-    if (!PALETTES[st.pal]) st.pal = 0;
+    if (!Array.isArray(st.logoPals)) st.logoPals = [];
+    if (!(st.logoPals.concat(PALETTES))[st.pal]) st.pal = 0;
   } catch { st = blank(); }
+  const allPals = () => st.logoPals.concat(PALETTES);
+
+  /* ---------- colours from the logo ---------- */
+  const toHsl = (r, g, b) => {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (!d) return [0, 0, l];
+    const s = d / (1 - Math.abs(2 * l - 1));
+    const h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, s, l];
+  };
+  const toHex = ([h, s, l]) => {
+    const f = (n) => { const k = (n + h / 30) % 12; const v = l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)); return Math.round(v * 255).toString(16).padStart(2, '0'); };
+    return '#' + f(0) + f(8) + f(4);
+  };
+  const lum = (hsl) => {
+    const hex = toHex(hsl), ch = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  // main colour carries white text: darken until it reads well
+  const asMain = ([h, s, l]) => { while (l > 0.08 && lum([h, s, l]) > 0.26) l -= 0.02; return toHex([h, Math.min(s, 0.85), l]); };
+  // second colour sits behind dark text and as decoration: lighten if it is too dark
+  const asAccent = ([h, s, l]) => { while (l < 0.92 && lum([h, s, l]) < 0.42) l += 0.02; return toHex([h, s, l]); };
+  const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
+
+  function logoPalettes(img) {
+    const sc = Math.min(1, 120 / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.width * sc)); cv.height = Math.max(1, Math.round(img.height * sc));
+    const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, cv.width, cv.height);
+    let px;
+    try { px = cx.getImageData(0, 0, cv.width, cv.height).data; } catch { return []; }
+    const bins = new Map();
+    for (let i = 0; i < px.length; i += 4) {
+      // read each pixel as it looks on white paper (some logos keep their colour in semi-transparent pixels)
+      const al = px[i + 3] / 255;
+      if (al < 0.15) continue;
+      const r = px[i] * al + 255 * (1 - al), g = px[i + 1] * al + 255 * (1 - al), b = px[i + 2] * al + 255 * (1 - al);
+      if (toHsl(r, g, b)[2] > 0.93) continue; // background white
+      const k = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
+      const o = bins.get(k) || { n: 0, r: 0, g: 0, b: 0 };
+      o.n++; o.r += r; o.g += g; o.b += b; bins.set(k, o);
+    }
+    const groups = [];
+    [...bins.values()].map((o) => ({ n: o.n, r: o.r / o.n, g: o.g / o.n, b: o.b / o.n })).sort((a, b) => b.n - a.n).forEach((c) => {
+      const m = groups.find((m) => Math.hypot(m.r - c.r, m.g - c.g, m.b - c.b) < 48);
+      if (!m) { groups.push({ ...c }); return; }
+      const t = m.n + c.n; m.r = (m.r * m.n + c.r * c.n) / t; m.g = (m.g * m.n + c.g * c.n) / t; m.b = (m.b * m.n + c.b * c.n) / t; m.n = t;
+    });
+    const total = groups.reduce((s, g) => s + g.n, 0) || 1;
+    // "chroma" (max - min channel) tells colourful from grey reliably, also for very dark shades where HSL saturation misleads
+    const cols = groups.filter((g) => g.n / total > 0.01).sort((a, b) => b.n - a.n).map((g) => {
+      const h = toHsl(g.r, g.g, g.b);
+      h.c = (Math.max(g.r, g.g, g.b) - Math.min(g.r, g.g, g.b)) / 255;
+      return h;
+    });
+    const vivid = cols.filter((c) => c.c > 0.15 && c[2] > 0.12 && c[2] < 0.9);
+    const dark = cols.filter((c) => c.c <= 0.15 && c[2] <= 0.35);
+    const main = vivid[0] || dark[0];
+    if (!main) return [];
+    const second = vivid.find((c) => c !== main && hueGap(c[0], main[0]) > 25);
+    const soft = (c) => asAccent([c[0], Math.min(c[1], 0.6), Math.max(c[2], 0.75)]);
+    const out = [];
+    if (vivid[0]) {
+      out.push([asMain(main), second ? asAccent(second) : soft(main)]);
+      if (second) out.push([asMain(second), soft(main)]);
+      out.push([dark[0] ? asMain(dark[0]) : '#1d2624', asAccent(main)]);
+    } else {
+      // a black or grey logo: its own dark tone with calm accents
+      out.push([asMain(main), '#d8c9a3'], [asMain(main), '#c3d5d2']);
+    }
+    const seen = new Set();
+    return out.filter((p) => { const k = p.join(); if (seen.has(k)) return false; seen.add(k); return true; });
+  }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 
   const get = (path) => path.split('.').reduce((o, k) => (o || {})[k], st);
@@ -481,7 +560,7 @@ input[dir="ltr"] { text-align: right; }
     logoDel.hidden = !st.biz.logo;
   };
   $('#logoBtn').onclick = () => logoFile.click();
-  logoDel.onclick = () => { st.biz.logo = ''; showLogo(); render(); };
+  logoDel.onclick = () => { st.biz.logo = ''; st.logoPals = []; st.pal = 0; showLogo(); render(); };
   logoFile.onchange = () => {
     const file = logoFile.files[0]; if (!file) return;
     const img = new Image();
@@ -490,7 +569,9 @@ input[dir="ltr"] { text-align: right; }
       const s = Math.min(1, 400 / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      st.biz.logo = c.toDataURL('image/png'); URL.revokeObjectURL(img.src); showLogo(); render();
+      st.biz.logo = c.toDataURL('image/png');
+      st.logoPals = logoPalettes(img); st.pal = 0;
+      URL.revokeObjectURL(img.src); showLogo(); render();
     };
     img.src = URL.createObjectURL(file); logoFile.value = '';
   };
@@ -530,12 +611,27 @@ input[dir="ltr"] { text-align: right; }
     b.onclick = () => { st.tpl = t.id; render(); };
     tplsEl.appendChild(b);
   });
-  PALETTES.forEach(([a, c], i) => {
+  const palsLogoEl = $('#palsLogo'), palsLogoWrap = $('#palsLogoWrap');
+  const palBtn = ([a, c], i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pal'; b.dataset.i = i;
     b.style.background = `linear-gradient(135deg, ${a} 50%, ${c} 50%)`; b.setAttribute('aria-label', 'צבעים ' + (i + 1));
     b.onclick = () => { st.pal = i; render(); };
-    palsEl.appendChild(b);
-  });
+    return b;
+  };
+  let palsKey = '';
+  const drawPals = () => {
+    const key = JSON.stringify(st.logoPals) + !!st.biz.logo;
+    if (key !== palsKey) {
+      palsKey = key;
+      palsLogoEl.innerHTML = ''; palsEl.innerHTML = '';
+      st.logoPals.forEach((p, i) => palsLogoEl.appendChild(palBtn(p, i)));
+      PALETTES.forEach((p, j) => palsEl.appendChild(palBtn(p, st.logoPals.length + j)));
+      palsLogoWrap.hidden = !st.logoPals.length;
+      $('#palsLbl').textContent = st.logoPals.length ? 'או צבעים מוכנים' : 'צבעים';
+      $('#palsHint').hidden = !!st.logoPals.length || !!st.biz.logo;
+    }
+    document.querySelectorAll('.pal').forEach((b) => b.classList.toggle('on', +b.dataset.i === st.pal));
+  };
 
   /* ---------- building the document ---------- */
   function calc() {
@@ -654,7 +750,7 @@ input[dir="ltr"] { text-align: right; }
   };
 
   const paint = (el, tpl, P) => {
-    const [a, b] = PALETTES[st.pal];
+    const [a, b] = allPals()[st.pal] || PALETTES[0];
     el.className = 'doc t-' + tpl;
     el.style.setProperty('--a', a); el.style.setProperty('--b', b);
     el.innerHTML = BUILD[tpl](P);
@@ -667,7 +763,7 @@ input[dir="ltr"] { text-align: right; }
     const P = parts();
     paint(doc, st.tpl, P);
     tplsEl.querySelectorAll('.tpl').forEach((b) => b.classList.toggle('on', b.dataset.t === st.tpl));
-    palsEl.querySelectorAll('.pal').forEach((b) => b.classList.toggle('on', +b.dataset.i === st.pal));
+    drawPals();
     clearTimeout(thumbTimer);
     thumbTimer = setTimeout(() => tplsEl.querySelectorAll('.tpl').forEach((b) => paint(b.querySelector('.doc'), b.dataset.t, P)), 200);
     fit();
