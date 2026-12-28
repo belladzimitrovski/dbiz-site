@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
 <title>מחולל הצעות מחיר חינמי | DBIZ</title>
-<meta name="description" content="יוצרים הצעת מחיר מעוצבת בעברית תוך דקה, בחינם. ממלאים, רואים תצוגה חיה ומורידים PDF. בלי מנוי ובלי התקנה.">
+<meta name="description" content="יוצרים הצעת מחיר מעוצבת ומרשימה בעברית תוך דקה, בחינם. בוחרים עיצוב, ממלאים ומורידים PDF. בלי מנוי ובלי התקנה.">
 <link rel="icon" href="img/logo-dbiz.png" type="image/png">
 <link rel="canonical" href="https://b-dbiz.co.il/quote">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="מחולל הצעות מחיר חינמי | DBIZ">
-<meta property="og:description" content="הצעת מחיר מעוצבת בעברית תוך דקה, בחינם.">
+<meta property="og:description" content="הצעת מחיר מעוצבת ומרשימה בעברית תוך דקה, בחינם.">
 <meta property="og:url" content="https://b-dbiz.co.il/quote">
 <meta property="og:image" content="https://b-dbiz.co.il/img/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@400;500;700;800&family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&family=Secular+One&family=Varela+Round&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper: #fbfaf5;
@@ -25,12 +25,10 @@
   --ink-soft: #33423f;
   --muted: #5f6d69;
   --teal: #0b6e70;
-  --teal-light: #6fd8cf;
   --yellow: #ffd84d;
   --line: rgba(20, 33, 31, 0.14);
   --display: "Fredoka", "Heebo", "Arial Hebrew", sans-serif;
   --body: "Heebo", "Arial Hebrew", Arial, sans-serif;
-  --accent: #0b6e70;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; direction: rtl; -webkit-font-smoothing: antialiased; }
@@ -48,7 +46,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero h1 em { font-style: normal; color: var(--teal); }
 .hero p { color: var(--muted); font-size: 1.1rem; margin-top: 10px; max-width: 42em; }
 
-.app { display: grid; grid-template-columns: minmax(340px, 460px) 1fr; gap: clamp(18px, 3vw, 40px); align-items: start; padding: 0 clamp(16px, 4vw, 48px) 60px; max-width: 1400px; margin: 0 auto; }
+.app { display: grid; grid-template-columns: minmax(340px, 470px) 1fr; gap: clamp(18px, 3vw, 40px); align-items: start; padding: 0 clamp(16px, 4vw, 48px) 60px; max-width: 1400px; margin: 0 auto; }
 .app > * { min-width: 0; }
 @media (max-width: 960px) { .app { grid-template-columns: 1fr; } }
 
@@ -60,10 +58,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .full { grid-column: 1 / -1; }
 label.f { display: grid; gap: 3px; font-size: 0.85rem; color: var(--muted); }
-.f input, .f select, .f textarea, .item input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--paper); font-size: 0.98rem; color: var(--ink); outline: none; transition: border-color .2s, background .2s; }
-.f input:focus, .f select:focus, .f textarea:focus, .item input:focus { border-color: var(--teal); background: #fff; }
-.f textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+.f input, .f select, .f textarea, .item input, .item textarea { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--paper); font-size: 0.98rem; color: var(--ink); outline: none; transition: border-color .2s, background .2s; }
+.f input:focus, .f textarea:focus, .item input:focus, .item textarea:focus { border-color: var(--teal); background: #fff; }
+.f textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
 input[dir="ltr"] { text-align: right; }
+.hint { font-size: 0.85rem; color: var(--muted); }
+.sub-h { font-size: 0.85rem; color: var(--muted); margin: 14px 0 7px; }
+
+.tpls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tpl { border: 2px solid var(--line); border-radius: 14px; background: var(--paper-2); padding: 0; cursor: pointer; overflow: hidden; text-align: center; transition: border-color .2s, transform .2s; }
+.tpl:hover { transform: translateY(-2px); }
+.tpl.on { border-color: var(--ink); }
+.tpl .mini { position: relative; overflow: hidden; aspect-ratio: 794 / 560; background: #fff; pointer-events: none; }
+.tpl .mini > div { position: absolute; top: 0; right: 0; transform-origin: top right; }
+.tpl .lbl { display: block; padding: 7px 4px 8px; font-weight: 600; font-size: 0.92rem; }
+.tpl.on .lbl { background: var(--ink); color: #fff; }
+.pals { display: flex; gap: 9px; flex-wrap: wrap; }
+.pal { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.pal.on { box-shadow: 0 0 0 2.5px var(--ink); }
 
 .logo-pick { display: flex; align-items: center; gap: 12px; }
 .logo-pick .thumb { width: 64px; height: 64px; border-radius: 12px; border: 1px dashed var(--line); background: var(--paper) center/contain no-repeat; display: grid; place-items: center; font-size: 0.75rem; color: var(--muted); flex: none; }
@@ -71,20 +83,18 @@ input[dir="ltr"] { text-align: right; }
 .linkbtn { background: none; border: none; color: var(--teal); font-weight: 500; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-size: 0.92rem; }
 .linkbtn.muted { color: var(--muted); }
 
-.items { display: grid; gap: 8px; }
-.item { display: grid; grid-template-columns: minmax(0, 1fr) 56px 84px 30px; gap: 6px; align-items: center; }
-.item .del { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--paper-2); color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.items { display: grid; gap: 10px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) 58px 88px 30px; gap: 6px; align-items: start; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.item .t { grid-column: 1 / 4; }
+.item .x { grid-column: 1 / 2; font-size: 0.9rem; padding: 7px 11px; }
+.item .del { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--paper-2); color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; margin-top: 5px; grid-row: 1; grid-column: 4; }
 .item .del:hover { background: #fde8e6; color: #b3261e; }
-.items-head { display: grid; grid-template-columns: minmax(0, 1fr) 56px 84px 30px; gap: 6px; font-size: 0.78rem; color: var(--muted); padding-inline: 4px; }
+.items-head { display: grid; grid-template-columns: minmax(0, 1fr) 58px 88px 30px; gap: 6px; font-size: 0.78rem; color: var(--muted); padding-inline: 4px; margin-bottom: 4px; }
 .add { margin-top: 10px; width: 100%; border: 1px dashed var(--teal); background: transparent; color: var(--teal); border-radius: 10px; padding: 9px; font-weight: 500; cursor: pointer; }
 .add:hover { background: rgba(11, 110, 112, 0.06); }
-
 .seg { display: flex; background: var(--paper-2); border-radius: 999px; padding: 3px; gap: 3px; }
-.seg button { flex: 1; border: none; background: transparent; border-radius: 999px; padding: 7px 10px; cursor: pointer; font-size: 0.9rem; color: var(--muted); }
+.seg button { flex: 1; border: none; background: transparent; border-radius: 999px; padding: 7px 8px; cursor: pointer; font-size: 0.88rem; color: var(--muted); line-height: 1.3; }
 .seg button.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-.swatches { display: flex; gap: 8px; flex-wrap: wrap; }
-.swatches button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
-.swatches button.on { box-shadow: 0 0 0 2px var(--ink); }
 
 /* ---------- preview column ---------- */
 .side { position: sticky; top: 16px; display: grid; gap: 14px; }
@@ -97,50 +107,161 @@ input[dir="ltr"] { text-align: right; }
 .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
 .toast { background: var(--yellow); border-radius: 12px; padding: 10px 14px; font-size: 0.95rem; }
 .toast[hidden] { display: none; }
-.hint { font-size: 0.85rem; color: var(--muted); }
 .stage { background: var(--paper-2); border-radius: 18px; padding: clamp(10px, 2vw, 22px); overflow: hidden; }
-.scaler { transform-origin: top right; }
+.scaler { transform-origin: top right; width: 794px; }
+.scaler .doc { box-shadow: 0 8px 34px rgba(20, 33, 31, 0.14); }
 
-/* ---------- the quote document (A4 = 794 x 1123 px) ---------- */
-.doc { width: 794px; min-height: 1123px; background: #fff; color: #1d2624; font-family: var(--body); font-size: 14px; line-height: 1.55; padding: 56px 60px 40px; display: flex; flex-direction: column; box-shadow: 0 6px 30px rgba(20, 33, 31, 0.12); direction: rtl; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 22px; border-bottom: 3px solid var(--accent); }
-.d-biz { display: flex; gap: 16px; align-items: center; }
-.d-biz img { max-width: 120px; max-height: 76px; object-fit: contain; }
-.d-biz .nm { font-size: 22px; font-weight: 800; color: #14211f; line-height: 1.2; }
-.d-biz .meta { font-size: 12.5px; color: #66716e; margin-top: 3px; }
-.d-title { text-align: left; }
-.d-title .t { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1; }
-.d-title .no { font-size: 13px; color: #66716e; margin-top: 8px; }
-.d-title .no b { color: #1d2624; }
-.d-to { margin-top: 26px; display: flex; justify-content: space-between; gap: 24px; }
-.d-to .lbl { font-size: 12px; color: #8a9491; font-weight: 500; }
-.d-to .who { font-size: 16px; font-weight: 700; }
-.d-to .det { font-size: 12.5px; color: #66716e; }
-.d-dates { text-align: left; font-size: 12.5px; color: #66716e; }
-.d-dates b { color: #1d2624; font-weight: 600; }
-.d-subject { margin-top: 22px; font-size: 15px; font-weight: 700; }
-table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
-.d-items th { background: var(--accent); color: #fff; font-weight: 600; font-size: 12.5px; padding: 9px 10px; text-align: right; }
-.d-items th:first-child { border-radius: 0 8px 8px 0; width: 36px; text-align: center; }
-.d-items th:last-child { border-radius: 8px 0 0 8px; }
-.d-items td { padding: 10px; border-bottom: 1px solid #e8ecea; vertical-align: top; }
-.d-items td:first-child { text-align: center; color: #8a9491; }
-.d-items .num { text-align: left; white-space: nowrap; width: 96px; }
-.d-items .qty { text-align: center; width: 60px; }
-.d-items tr { page-break-inside: avoid; break-inside: avoid; }
-.d-items .empty td { color: #a7b0ad; text-align: center; padding: 24px; }
-.d-sum { margin-top: 16px; margin-right: auto; width: 290px; }
-.d-sum .r { display: flex; justify-content: space-between; padding: 5px 10px; font-size: 13.5px; color: #4b5653; }
-.d-sum .tot { margin-top: 6px; background: var(--accent); color: #fff; border-radius: 10px; padding: 11px 14px; font-size: 17px; font-weight: 800; }
-.d-sum .r span:last-child { direction: ltr; }
-.d-notes { margin-top: 28px; }
-.d-notes .lbl { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
-.d-notes .txt { white-space: pre-wrap; font-size: 13px; color: #4b5653; }
-.d-sign { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; font-size: 12px; color: #8a9491; }
-.d-sign div { border-top: 1px solid #c9d0ce; padding-top: 6px; }
-.d-sign-ttl { margin-top: 34px; font-size: 13px; font-weight: 700; color: #1d2624; }
-.d-foot { margin-top: auto; padding-top: 30px; text-align: center; font-size: 10.5px; color: #a7b0ad; }
-.d-foot b { color: #0b6e70; font-weight: 700; }
+/* =====================================================================
+   THE QUOTE DOCUMENT (A4 = 794 x 1123 px). Four templates share the
+   content blocks (.q-*) and differ in header, layout and type.
+   --a main colour, --b second colour, --as / --bs soft tints.
+   ===================================================================== */
+.doc { --as: color-mix(in srgb, var(--a) 9%, #fff); --bs: color-mix(in srgb, var(--b) 38%, #fff);
+  width: 794px; min-height: 1123px; background: #fff; color: #1d2624; font-family: "Heebo", sans-serif; font-size: 14px; line-height: 1.6;
+  direction: rtl; position: relative; overflow: hidden; display: flex; flex-direction: column;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.doc .ltr { direction: ltr; unicode-bidi: isolate; }
+.logo-tile { background: #fff; border-radius: 14px; padding: 8px; display: grid; place-items: center; flex: none; }
+.logo-tile img { display: block; max-width: 96px; max-height: 60px; object-fit: contain; }
+
+.q-intro { margin-top: 28px; font-size: 14.5px; color: #3c4744; line-height: 1.8; white-space: pre-wrap; }
+.q-intro .hello { display: block; font-weight: 700; color: #1d2624; font-size: 15.5px; margin-bottom: 2px; }
+.q-items { margin-top: 22px; display: grid; }
+.q-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid #eceeed; break-inside: avoid; }
+.q-n { width: 28px; height: 28px; border-radius: 50%; background: var(--as); color: var(--a); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.q-t { font-weight: 700; font-size: 15px; color: #1d2624; line-height: 1.4; }
+.q-x { font-size: 12.5px; color: #6b7673; margin-top: 3px; white-space: pre-wrap; line-height: 1.5; }
+.q-p { text-align: left; }
+.q-tot { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.q-qp { font-size: 11.5px; color: #8a9491; white-space: nowrap; margin-top: 2px; }
+.q-empty { padding: 30px; text-align: center; color: #a7b0ad; border: 1.5px dashed #dde2e0; border-radius: 14px; }
+.q-sum { margin-top: 22px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; break-inside: avoid; }
+.q-lines { font-size: 13px; color: #5b6663; display: grid; gap: 4px; min-width: 230px; }
+.q-lines div { display: flex; justify-content: space-between; gap: 24px; }
+.q-grand { margin-right: auto; background: var(--a); color: #fff; border-radius: 16px; padding: 16px 26px; text-align: left; min-width: 260px; }
+.q-grand > span { display: block; font-size: 13px; opacity: 0.85; text-align: right; }
+.q-grand b { display: block; font-size: 32px; line-height: 1.15; font-weight: 800; }
+.q-grand > small { display: block; font-size: 11px; opacity: 0.75; text-align: right; }
+.q-notes { margin-top: 28px; background: var(--as); border-radius: 14px; padding: 14px 18px; break-inside: avoid; }
+.q-notes h4 { font-size: 13px; color: var(--a); margin-bottom: 4px; }
+.q-notes div { white-space: pre-wrap; font-size: 13px; color: #4b5653; }
+.q-close { margin-top: 30px; break-inside: avoid; }
+.q-close p { font-size: 14.5px; color: #3c4744; white-space: pre-wrap; }
+.q-sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 38px; }
+.q-sig .ln { border-top: 1.5px solid #c9d0ce; margin-bottom: 7px; }
+.q-sig span { font-weight: 700; font-size: 13px; display: block; }
+.q-sig small { font-size: 11.5px; color: #8a9491; }
+.q-credit { text-align: center; font-size: 10px; color: #a7b0ad; padding: 16px 0 18px; }
+.q-credit b { color: #0b6e70; }
+
+/* ---------- 1. modern ---------- */
+.t-modern { font-family: "Rubik", "Heebo", sans-serif; }
+.m-band { position: relative; background: var(--a); color: #fff; padding: 50px 56px 96px; overflow: hidden; }
+.m-c1 { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: var(--b); left: -120px; bottom: -235px; }
+.m-c2 { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.22); left: 170px; top: -50px; }
+.m-c3 { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--b); left: 250px; bottom: 60px; }
+.m-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.m-biz { display: flex; gap: 14px; align-items: center; }
+.m-name { font-size: 23px; font-weight: 700; line-height: 1.2; }
+.m-meta { font-size: 12px; opacity: 0.82; margin-top: 4px; max-width: 340px; }
+.m-title { text-align: left; }
+.m-h { font-size: 42px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.m-no { font-size: 13px; opacity: 0.85; margin-top: 10px; }
+.m-card { position: relative; margin: -58px 44px 0; background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(20,33,31,0.10); display: grid; grid-template-columns: 1.3fr 1fr 1fr; padding: 18px 24px; gap: 18px; }
+.m-card > div + div { border-right: 1px solid #eceeed; padding-right: 18px; }
+.m-card small { display: block; font-size: 11.5px; color: #8a9491; }
+.m-card b { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; }
+.m-card span { display: block; font-size: 12px; color: #6b7673; }
+.m-body { padding: 0 56px; flex: 1; }
+.m-foot { margin-top: 30px; background: var(--a); color: #fff; padding: 14px 56px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 11.5px; }
+.m-foot .cr { opacity: 0.7; font-size: 10px; }
+
+/* ---------- 2. elegant ---------- */
+.t-elegant { background: #fbf8f2; font-family: "Assistant", "Heebo", sans-serif; color: #2b2a27; }
+.t-elegant .e-frame { position: absolute; inset: 20px; border: 1px solid var(--b); pointer-events: none; }
+.t-elegant .e-frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--b) 45%, transparent); }
+.e-head { text-align: center; padding: 48px 76px 0; }
+.e-head .e-logo { max-height: 56px; max-width: 150px; margin: 0 auto 8px; display: block; }
+.e-name { font-size: 13.5px; letter-spacing: 0.22em; color: #6e685e; font-weight: 700; }
+.e-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px auto 8px; color: var(--b); font-size: 10px; }
+.e-orn i { width: 80px; height: 1px; background: var(--b); }
+.e-h { font-family: "Frank Ruhl Libre", serif; font-size: 46px; font-weight: 500; color: var(--a); line-height: 1.05; }
+.e-sub { font-family: "Frank Ruhl Libre", serif; font-size: 17px; color: #6e685e; margin-top: 4px; }
+.e-meta { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin: 20px 76px 0; border-top: 1px solid #e3d9c6; border-bottom: 1px solid #e3d9c6; padding: 14px 0; text-align: center; }
+.e-meta > div + div { border-right: 1px solid #e3d9c6; }
+.e-meta small { display: block; font-size: 11px; letter-spacing: 0.14em; color: #9b917e; }
+.e-meta b { display: block; font-family: "Frank Ruhl Libre", serif; font-size: 17px; font-weight: 500; }
+.e-meta span { display: block; font-size: 11.5px; color: #8a8170; }
+.e-body { padding: 0 76px; flex: 1; }
+.t-elegant .q-intro { font-size: 15px; color: #4a463f; }
+.t-elegant .q-intro .hello { font-family: "Frank Ruhl Libre", serif; font-weight: 500; font-size: 18px; }
+.t-elegant .q-row { border-bottom-color: #e8dfcd; padding: 10px 0; }
+.t-elegant .q-n { background: none; color: var(--b); font-family: "Frank Ruhl Libre", serif; font-size: 19px; border-radius: 0; }
+.t-elegant .q-t { font-family: "Frank Ruhl Libre", serif; font-weight: 500; font-size: 17.5px; }
+.t-elegant .q-tot { font-family: "Frank Ruhl Libre", serif; font-weight: 500; font-size: 17px; }
+.t-elegant .q-grand { background: none; color: var(--a); border-radius: 0; border-top: 3px double var(--b); border-bottom: 3px double var(--b); padding: 12px 6px; }
+.t-elegant .q-grand > span, .t-elegant .q-grand > small { color: #6e685e; opacity: 1; letter-spacing: 0.08em; }
+.t-elegant .q-grand b { font-family: "Frank Ruhl Libre", serif; font-weight: 500; font-size: 36px; }
+.t-elegant .q-notes { background: none; border-radius: 0; border-right: 2px solid var(--b); padding: 4px 16px; }
+.t-elegant .q-notes h4 { font-family: "Frank Ruhl Libre", serif; font-weight: 500; font-size: 15px; }
+.t-elegant .q-sig .ln { border-top-color: #cfc4ae; }
+.t-elegant .q-intro { margin-top: 18px; }
+.t-elegant .q-items { margin-top: 14px; }
+.t-elegant .q-sum { margin-top: 16px; }
+.t-elegant .q-notes { margin-top: 22px; }
+.t-elegant .q-close { margin-top: 22px; }
+.t-elegant .q-sigs { margin-top: 30px; }
+.e-foot { text-align: center; font-size: 11.5px; color: #8a8170; padding: 14px 76px 0; letter-spacing: 0.03em; }
+.t-elegant .q-credit { padding-top: 8px; padding-bottom: 32px; color: #b3aa98; }
+
+/* ---------- 3. bold ---------- */
+.t-bold { font-family: "Heebo", sans-serif; }
+.b-wrap { display: grid; grid-template-columns: 236px 1fr; flex: 1; }
+.b-side { background: var(--a); color: #fff; padding: 52px 28px 40px; display: flex; flex-direction: column; gap: 20px; }
+.b-side .logo-tile { align-self: flex-start; }
+.b-name { font-family: "Secular One", sans-serif; font-size: 25px; line-height: 1.15; }
+.b-contacts { font-size: 12.5px; opacity: 0.88; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.b-block { border-top: 1px solid rgba(255,255,255,0.22); padding-top: 14px; }
+.b-block small { display: block; font-size: 11px; opacity: 0.7; }
+.b-block b { display: block; font-size: 15.5px; line-height: 1.35; }
+.b-block span { display: block; font-size: 12px; opacity: 0.85; overflow-wrap: anywhere; }
+.b-main { padding: 56px 46px 0; display: flex; flex-direction: column; }
+.b-h { font-family: "Secular One", sans-serif; font-size: 70px; line-height: 0.95; color: #14211f; }
+.b-h span { background: linear-gradient(transparent 60%, var(--b) 60%, var(--b) 92%, transparent 92%); padding: 0 6px; }
+.b-sub { font-size: 18px; font-weight: 700; color: var(--a); margin-top: 16px; }
+.t-bold .q-n { background: #14211f; color: #fff; border-radius: 8px; }
+.t-bold .q-row { border-bottom: 2px solid #f0f1f0; }
+.t-bold .q-sum { flex-direction: column; align-items: stretch; }
+.t-bold .q-grand { background: var(--b); color: #14211f; border-radius: 0; margin-right: 0; display: flex; justify-content: space-between; align-items: center; }
+.t-bold .q-grand > span, .t-bold .q-grand > small { opacity: 0.8; }
+.t-bold .q-grand b { font-family: "Secular One", sans-serif; font-weight: 400; font-size: 34px; }
+.t-bold .q-notes { background: #f4f5f4; border-radius: 0; border-right: 4px solid var(--a); }
+.t-bold .q-sigs { gap: 30px; }
+.b-main .q-credit { margin-top: auto; padding-top: 30px; }
+
+/* ---------- 4. soft ---------- */
+.t-soft { font-family: "Varela Round", "Heebo", sans-serif; }
+.t-soft .s-blob { position: absolute; border-radius: 50%; z-index: 0; }
+.t-soft .s1 { width: 440px; height: 440px; background: var(--bs); top: -230px; left: -170px; }
+.t-soft .s2 { width: 120px; height: 120px; background: var(--as); top: 150px; left: 70px; }
+.t-soft .s3 { width: 380px; height: 380px; background: var(--as); bottom: -200px; right: -150px; }
+.t-soft > *:not(.s-blob) { position: relative; z-index: 1; }
+.s-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 58px 56px 0; }
+.s-biz { display: flex; gap: 14px; align-items: center; }
+.s-biz .s-logo { max-height: 66px; max-width: 110px; object-fit: contain; }
+.s-name { font-size: 24px; color: #1d2624; line-height: 1.2; }
+.s-meta { font-size: 12px; color: #6b7673; margin-top: 3px; max-width: 330px; }
+.s-pill { background: var(--a); color: #fff; border-radius: 999px; padding: 12px 28px; font-size: 25px; white-space: nowrap; }
+.s-info { display: flex; flex-wrap: wrap; gap: 8px; padding: 30px 56px 0; }
+.s-chip { background: #fff; border: 1.5px solid var(--bs); border-radius: 999px; padding: 6px 15px; font-size: 12.5px; color: #6b7673; }
+.s-chip b { color: #1d2624; font-weight: 400; }
+.s-body { padding: 0 56px; flex: 1; }
+.t-soft .q-intro .hello, .t-soft .q-t, .t-soft .q-tot, .t-soft .q-grand b { font-weight: 400; }
+.t-soft .q-items { gap: 10px; }
+.t-soft .q-row { background: var(--as); border-radius: 18px; padding: 14px 16px; border: 0; }
+.t-soft .q-n { background: #fff; }
+.t-soft .q-grand { border-radius: 26px; padding: 14px 30px; }
+.t-soft .q-notes { background: #fff; border: 1.5px dashed var(--b); border-radius: 18px; }
 
 /* ---------- signup modal ---------- */
 .modal { position: fixed; inset: 0; background: rgba(20, 33, 31, 0.55); display: grid; place-items: center; padding: 16px; z-index: 50; }
@@ -166,12 +287,11 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
   @page { size: A4; margin: 0; }
   body { background: #fff; }
   body > *:not(.app) { display: none !important; }
-  .editor, .actions, .side > .hint { display: none !important; }
+  .editor, .actions, .side > .hint, .toast { display: none !important; }
   .app { display: block; padding: 0; }
   .stage { background: none; padding: 0; border-radius: 0; }
   .scaler { transform: none !important; height: auto !important; }
-  .doc { box-shadow: none; min-height: 296mm; }
-  .toast { display: none !important; }
+  .scaler .doc { box-shadow: none; min-height: 296mm; }
 }
 </style>
 </head>
@@ -184,14 +304,21 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
 
 <section class="hero">
   <div class="eyebrow">כלי חינמי מבית DBIZ</div>
-  <h1>הצעת מחיר מעוצבת. <em>בדקה. בחינם.</em></h1>
-  <p>ממלאים, רואים את ההצעה מתעדכנת ומורידים PDF מוכן לשליחה. בלי מנוי ובלי התקנה, והפרטים שלכם נשמרים רק במכשיר שלכם.</p>
+  <h1>הצעת מחיר שנראית <em>כמו מיליון דולר.</em></h1>
+  <p>בוחרים עיצוב, ממלאים פרטים ומורידים PDF מרשים שמוכן לשליחה. לא צריך להבין בעיצוב, הכל כבר מסודר בשבילכם. בחינם, בלי מנוי, והפרטים נשמרים רק במכשיר שלכם.</p>
 </section>
 
 <main class="app">
   <div class="editor">
     <section class="card">
-      <h2><span class="n">1</span>פרטי העסק</h2>
+      <h2><span class="n">1</span>בחרו עיצוב</h2>
+      <div class="tpls" id="tpls"></div>
+      <div class="sub-h">צבעים</div>
+      <div class="pals" id="pals"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span>פרטי העסק</h2>
       <div class="grid2">
         <div class="full logo-pick">
           <div class="thumb" id="logoThumb">לוגו</div>
@@ -202,22 +329,23 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
           </div>
           <input type="file" id="logoFile" accept="image/*" hidden>
         </div>
-        <label class="f full">שם העסק<input data-k="biz.name" placeholder="למשל: שיפוצי כהן"></label>
+        <label class="f">שם העסק<input data-k="biz.name" placeholder="למשל: שיפוצי כהן"></label>
+        <label class="f">שם לחתימה<input data-k="biz.owner" placeholder="למשל: יוסי כהן"></label>
         <label class="f">ע.מ. / ח.פ.<input data-k="biz.id" inputmode="numeric"></label>
         <label class="f">טלפון<input data-k="biz.phone" type="tel" dir="ltr"></label>
         <label class="f">מייל<input data-k="biz.email" type="email" dir="ltr"></label>
-        <label class="f">כתובת<input data-k="biz.address"></label>
+        <label class="f">כתובת או אתר<input data-k="biz.address"></label>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="n">2</span>למי ההצעה</h2>
+      <h2><span class="n">3</span>למי ההצעה</h2>
       <div class="grid2">
-        <label class="f">שם הלקוח<input data-k="client.name"></label>
+        <label class="f">שם הלקוח<input data-k="client.name" placeholder="למשל: משפחת לוי"></label>
         <label class="f">חברה (לא חובה)<input data-k="client.company"></label>
         <label class="f">טלפון<input data-k="client.phone" type="tel" dir="ltr"></label>
         <label class="f">מייל<input data-k="client.email" type="email" dir="ltr"></label>
-        <label class="f full">נושא ההצעה (לא חובה)<input data-k="meta.subject" placeholder="למשל: שיפוץ מטבח"></label>
+        <label class="f full">נושא ההצעה<input data-k="meta.subject" placeholder="למשל: שיפוץ מטבח"></label>
         <label class="f">תאריך<input data-k="meta.date" type="date"></label>
         <label class="f">בתוקף עד<input data-k="meta.valid" type="date"></label>
         <label class="f">מספר הצעה<input data-k="meta.number" inputmode="numeric"></label>
@@ -225,32 +353,29 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
     </section>
 
     <section class="card">
-      <h2><span class="n">3</span>מה מציעים</h2>
-      <div class="items-head"><span>תיאור</span><span>כמות</span><span>מחיר ליח׳</span><span></span></div>
+      <h2><span class="n">4</span>מה מציעים</h2>
+      <div class="items-head"><span>שם הפריט או השירות</span><span>כמות</span><span>מחיר ליח׳</span><span></span></div>
       <div class="items" id="items"></div>
-      <button type="button" class="add" id="addItem">+ הוספת שורה</button>
-      <div class="grid2" style="margin-top:14px">
-        <div class="full">
-          <div class="hint" style="margin-bottom:5px">מע״מ</div>
-          <div class="seg" id="vatSeg">
-            <button type="button" data-v="add">עוסק מורשה (+18%)</button>
-            <button type="button" data-v="incl">המחירים כוללים מע״מ</button>
-            <button type="button" data-v="none">עוסק פטור</button>
-          </div>
-        </div>
+      <button type="button" class="add" id="addItem">+ הוספת פריט</button>
+      <div class="sub-h">מע״מ</div>
+      <div class="seg" id="vatSeg">
+        <button type="button" data-v="add">עוסק מורשה<br>(+18%)</button>
+        <button type="button" data-v="incl">המחירים<br>כוללים מע״מ</button>
+        <button type="button" data-v="none">עוסק<br>פטור</button>
+      </div>
+      <div class="grid2" style="margin-top:12px">
         <label class="f">הנחה (%)<input data-k="discount" inputmode="decimal" placeholder="0"></label>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="n">4</span>תנאים ועיצוב</h2>
+      <h2><span class="n">5</span>מילים טובות</h2>
       <div class="grid2">
-        <label class="f full">הערות ותנאים<textarea data-k="notes"></textarea></label>
-        <div class="full">
-          <div class="hint" style="margin-bottom:6px">צבע ההצעה</div>
-          <div class="swatches" id="swatches"></div>
-        </div>
+        <label class="f full">פתיחה<textarea data-k="intro"></textarea></label>
+        <label class="f full">תנאים והערות<textarea data-k="notes"></textarea></label>
+        <label class="f full">סיום<textarea data-k="closing" style="min-height:56px"></textarea></label>
       </div>
+      <p class="hint" style="margin-top:8px">כבר כתבנו לכם נוסח. אפשר להשאיר אותו או לשנות כרצונכם.</p>
     </section>
   </div>
 
@@ -260,7 +385,7 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
       <button type="button" class="btn ghost" id="newQ">הצעה חדשה</button>
     </div>
     <p class="toast" id="toast" hidden>בחלון שנפתח בחרו ביעד <b>"שמירה כ-PDF"</b> ולחצו "שמירה".</p>
-    <div class="stage" id="stage"><div class="scaler" id="scaler" style="width:794px"><div class="doc" id="doc"></div></div></div>
+    <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="doc" id="doc"></div></div></div>
     <p class="hint">הפרטים נשמרים רק בדפדפן שלכם ולא נשלחים לשום מקום.</p>
   </div>
 </main>
@@ -293,34 +418,54 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
   </div>
 </div>
 
-
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const KEY = 'dbiz-quote-v1';
-  const ACCENTS = ['#0b6e70', '#14211f', '#2f5fa8', '#7a3e9d', '#b5523b', '#3f7d3a'];
+  const TEMPLATES = [
+    { id: 'modern', name: 'מודרני' },
+    { id: 'elegant', name: 'אלגנטי' },
+    { id: 'bold', name: 'נועז' },
+    { id: 'soft', name: 'רך' }
+  ];
+  const PALETTES = [
+    ['#0b6e70', '#ffd84d'], ['#1e3a5f', '#e8b04a'], ['#7b2d3b', '#e6c3a1'], ['#4f6b3a', '#e3d39b'],
+    ['#1c1c1c', '#c9a24a'], ['#5b3f8c', '#f2b8c6'], ['#b5677d', '#f1d3c9'], ['#c4572f', '#f5d29c']
+  ];
   const today = () => new Date().toISOString().slice(0, 10);
   const plusDays = (iso, n) => { const d = new Date(iso); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
   const blank = () => ({
-    biz: { name: '', id: '', phone: '', email: '', address: '', logo: '' },
+    tpl: 'modern', pal: 0,
+    biz: { name: '', owner: '', id: '', phone: '', email: '', address: '', logo: '' },
     client: { name: '', company: '', phone: '', email: '' },
     meta: { subject: '', date: today(), valid: plusDays(today(), 30), number: '1001' },
-    items: [{ d: '', q: '1', p: '' }],
-    vat: 'add', discount: '', notes: 'התשלום יבוצע עם סיום העבודה.\nההצעה בתוקף עד התאריך הנקוב.',
-    accent: ACCENTS[0], signed: false
+    items: [{ d: '', x: '', q: '1', p: '' }],
+    vat: 'add', discount: '',
+    intro: 'תודה על הפנייה! שמחים להגיש לכם הצעה מסודרת. ריכזנו כאן את כל מה שכלול, כדי שיהיה לכם נוח להחליט.',
+    notes: 'התשלום יבוצע עם סיום העבודה.\nההצעה בתוקף עד התאריך הנקוב.',
+    closing: 'נשמח לענות על כל שאלה ולהתחיל לעבוד יחד.',
+    signed: false
   });
 
   let st;
-  try { st = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { st = blank(); }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const b = blank();
+    st = Object.assign(b, saved, { biz: { ...b.biz, ...(saved.biz || {}) } });
+    if (!TEMPLATES.some((t) => t.id === st.tpl)) st.tpl = 'modern';
+    if (!PALETTES[st.pal]) st.pal = 0;
+  } catch { st = blank(); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 
   const get = (path) => path.split('.').reduce((o, k) => (o || {})[k], st);
   const set = (path, v) => { const ks = path.split('.'); const last = ks.pop(); ks.reduce((o, k) => o[k], st)[last] = v; };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (v) => { const n = parseFloat(String(v ?? '').replace(/,/g, '')); return isFinite(n) ? n : 0; };
-  const money = (n) => '₪' + n.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const cash = (n) => '₪' + n.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (n) => `<span class="ltr">${cash(n)}</span>`;
   const dmy = (iso) => iso ? iso.split('-').reverse().join('/') : '';
+  const ltr = (s) => `<span class="ltr">${esc(s)}</span>`;
 
   /* ---------- simple fields ---------- */
   document.querySelectorAll('[data-k]').forEach((el) => {
@@ -342,7 +487,7 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
     const img = new Image();
     img.onload = () => {
       // shrink so it fits in localStorage and keeps the PDF light
-      const s = Math.min(1, 360 / Math.max(img.width, img.height));
+      const s = Math.min(1, 400 / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       st.biz.logo = c.toDataURL('image/png'); URL.revokeObjectURL(img.src); showLogo(); render();
@@ -353,98 +498,196 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
 
   /* ---------- items ---------- */
   const itemsEl = $('#items');
+  const newItem = () => ({ d: '', x: '', q: '1', p: '' });
   const drawItems = () => {
     itemsEl.innerHTML = '';
     st.items.forEach((it, i) => {
       const row = document.createElement('div'); row.className = 'item';
-      row.innerHTML = `<input placeholder="תיאור השירות או המוצר" value="${esc(it.d)}" data-f="d">` +
+      row.innerHTML = `<input class="t" placeholder="למשל: עיצוב לוגו" value="${esc(it.d)}" data-f="d">` +
+        `<button type="button" class="del" aria-label="מחיקת פריט">×</button>` +
+        `<input class="x" placeholder="פירוט קצר (לא חובה)" value="${esc(it.x || '')}" data-f="x">` +
         `<input inputmode="decimal" value="${esc(it.q)}" data-f="q" aria-label="כמות">` +
-        `<input inputmode="decimal" placeholder="0" value="${esc(it.p)}" data-f="p" aria-label="מחיר ליחידה">` +
-        `<button type="button" class="del" aria-label="מחיקת שורה">×</button>`;
+        `<input inputmode="decimal" placeholder="0" value="${esc(it.p)}" data-f="p" aria-label="מחיר ליחידה">`;
       row.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', () => { it[inp.dataset.f] = inp.value; render(); }));
-      row.querySelector('.del').onclick = () => { st.items.splice(i, 1); if (!st.items.length) st.items.push({ d: '', q: '1', p: '' }); drawItems(); render(); };
+      row.querySelector('.del').onclick = () => { st.items.splice(i, 1); if (!st.items.length) st.items.push(newItem()); drawItems(); render(); };
       itemsEl.appendChild(row);
     });
   };
-  $('#addItem').onclick = () => { st.items.push({ d: '', q: '1', p: '' }); drawItems(); render(); itemsEl.lastElementChild.querySelector('input').focus(); };
+  $('#addItem').onclick = () => { st.items.push(newItem()); drawItems(); render(); itemsEl.lastElementChild.querySelector('input').focus(); };
   drawItems();
 
-  /* ---------- VAT + colour ---------- */
+  /* ---------- VAT ---------- */
   const vatSeg = $('#vatSeg');
   const drawVat = () => vatSeg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === st.vat));
   vatSeg.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st.vat = b.dataset.v; drawVat(); render(); };
   drawVat();
-  const sw = $('#swatches');
-  ACCENTS.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.dataset.c = c; b.setAttribute('aria-label', 'צבע ' + c); sw.appendChild(b); });
-  const drawSw = () => sw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.c === st.accent));
-  sw.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st.accent = b.dataset.c; drawSw(); render(); };
-  drawSw();
 
-  /* ---------- the document ---------- */
-  const doc = $('#doc');
-  function render() {
-    save();
-    doc.style.setProperty('--accent', st.accent);
-    const b = st.biz, c = st.client, m = st.meta;
-    const lines = st.items.filter((it) => it.d.trim() || num(it.p));
-    const rows = lines.map((it, i) => {
-      const q = num(it.q) || (it.q.trim() ? 0 : 1), p = num(it.p);
-      return { i: i + 1, d: it.d, q, p, t: q * p };
+  /* ---------- templates + palettes ---------- */
+  const tplsEl = $('#tpls'), palsEl = $('#pals');
+  TEMPLATES.forEach((t) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tpl'; b.dataset.t = t.id;
+    b.innerHTML = `<div class="mini"><div><div class="doc"></div></div></div><span class="lbl">${t.name}</span>`;
+    b.onclick = () => { st.tpl = t.id; render(); };
+    tplsEl.appendChild(b);
+  });
+  PALETTES.forEach(([a, c], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pal'; b.dataset.i = i;
+    b.style.background = `linear-gradient(135deg, ${a} 50%, ${c} 50%)`; b.setAttribute('aria-label', 'צבעים ' + (i + 1));
+    b.onclick = () => { st.pal = i; render(); };
+    palsEl.appendChild(b);
+  });
+
+  /* ---------- building the document ---------- */
+  function calc() {
+    const rows = st.items.filter((it) => it.d.trim() || num(it.p)).map((it, i) => {
+      const q = String(it.q).trim() === '' ? 1 : num(it.q), p = num(it.p);
+      return { i: i + 1, d: it.d, x: it.x || '', q, p, t: q * p };
     });
     const gross = rows.reduce((s, r) => s + r.t, 0);
     const disc = Math.min(100, Math.max(0, num(st.discount)));
     const discAmt = gross * disc / 100;
-    const afterDisc = gross - discAmt;
-    let vat = 0, total = afterDisc, before = afterDisc;
-    if (st.vat === 'add') { vat = afterDisc * 0.18; total = afterDisc + vat; }
-    if (st.vat === 'incl') { before = afterDisc / 1.18; vat = afterDisc - before; }
+    const after = gross - discAmt;
+    let vat = 0, total = after, before = after;
+    if (st.vat === 'add') { vat = after * 0.18; total = after + vat; }
+    if (st.vat === 'incl') { before = after / 1.18; vat = after - before; }
+    return { rows, gross, disc, discAmt, vat, total, before };
+  }
 
-    const bizMeta = [b.id && (st.vat === 'none' ? 'עוסק פטור ' : 'ע.מ. ') + esc(b.id), b.phone && `<span dir="ltr">${esc(b.phone)}</span>`, b.email && `<span dir="ltr">${esc(b.email)}</span>`, b.address && esc(b.address)].filter(Boolean).join(' · ');
-    const cliDet = [c.company && esc(c.company), c.phone && `<span dir="ltr">${esc(c.phone)}</span>`, c.email && `<span dir="ltr">${esc(c.email)}</span>`].filter(Boolean).join(' · ');
+  function parts() {
+    const b = st.biz, c = st.client, m = st.meta, k = calc();
+    const contacts = [b.phone && ltr(b.phone), b.email && ltr(b.email), b.address && esc(b.address),
+      b.id && `<span style="white-space:nowrap">${st.vat === 'none' ? 'עוסק פטור' : 'ע.מ.'} ${esc(b.id)}</span>`].filter(Boolean);
+    const cliDet = [c.company && esc(c.company), c.phone && ltr(c.phone), c.email && ltr(c.email)].filter(Boolean);
+    const P = {
+      b, c, m, contacts, cliDet,
+      name: esc(b.name) || 'שם העסק',
+      client: esc(c.name) || 'שם הלקוח',
+      subject: esc(m.subject),
+      date: dmy(m.date), valid: dmy(m.valid), no: esc(m.number),
+      logo: b.logo
+    };
+    P.intro = (c.name || st.intro.trim())
+      ? `<div class="q-intro">${c.name ? `<span class="hello">שלום ${esc(c.name)},</span>` : ''}${esc(st.intro.trim())}</div>` : '';
+    P.items = `<div class="q-items">${k.rows.length ? k.rows.map((r) => `
+      <div class="q-row"><div class="q-n">${r.i}</div>
+        <div><div class="q-t">${esc(r.d)}</div>${r.x.trim() ? `<div class="q-x">${esc(r.x.trim())}</div>` : ''}</div>
+        <div class="q-p"><div class="q-tot">${money(r.t)}</div>${r.q !== 1 ? `<div class="q-qp"><span class="ltr">${r.q.toLocaleString('he-IL')} × ${cash(r.p)}</span></div>` : ''}</div>
+      </div>`).join('') : '<div class="q-empty">כאן יופיעו הפריטים שתוסיפו</div>'}</div>`;
+    const lines = [];
+    if (k.disc) lines.push(['לפני הנחה', money(k.gross)], [`הנחה ${k.disc}%`, `<span class="ltr">-</span>${money(k.discAmt)}`]);
+    if (st.vat !== 'none') lines.push(['לפני מע״מ', money(k.before)], ['מע״מ 18%', money(k.vat)]);
+    P.sum = `<div class="q-sum">${lines.length ? `<div class="q-lines">${lines.map(([l, v]) => `<div><span>${l}</span><span>${v}</span></div>`).join('')}</div>` : ''}
+      <div class="q-grand"><span>סה״כ להשקעה</span><b>${money(k.total)}</b>${st.vat === 'none' ? '' : '<small>כולל מע״מ</small>'}</div></div>`;
+    P.notes = st.notes.trim() ? `<div class="q-notes"><h4>תנאים והערות</h4><div>${esc(st.notes.trim())}</div></div>` : '';
+    P.close = `<div class="q-close">${st.closing.trim() ? `<p>${esc(st.closing.trim())}</p>` : ''}
+      <div class="q-sigs">
+        <div class="q-sig"><div class="ln"></div><span>${esc(b.owner) || P.name}</span><small>${b.owner ? P.name : 'בברכה'}</small></div>
+        <div class="q-sig"><div class="ln"></div><span>אישור הלקוח</span><small>שם · תאריך · חתימה</small></div>
+      </div></div>`;
+    P.credit = '<div class="q-credit">הופק בחינם במחולל הצעות המחיר של <b>DBIZ</b> · b-dbiz.co.il/quote</div>';
+    return P;
+  }
 
-    doc.innerHTML = `
-      <div class="d-head">
-        <div class="d-biz">
-          ${b.logo ? `<img src="${b.logo}" alt="">` : ''}
-          <div><div class="nm">${esc(b.name) || 'שם העסק'}</div>${bizMeta ? `<div class="meta">${bizMeta}</div>` : ''}</div>
+  const BUILD = {
+    modern: (P) => `
+      <div class="m-band"><i class="m-c1"></i><i class="m-c2"></i><i class="m-c3"></i>
+        <div class="m-top">
+          <div class="m-biz">${P.logo ? `<div class="logo-tile"><img src="${P.logo}" alt=""></div>` : ''}
+            <div><div class="m-name">${P.name}</div>${P.contacts.length ? `<div class="m-meta">${P.contacts.join(' · ')}</div>` : ''}</div></div>
+          <div class="m-title"><div class="m-h">הצעת מחיר</div>${P.no ? `<div class="m-no">מס׳ ${P.no}</div>` : ''}</div>
         </div>
-        <div class="d-title"><div class="t">הצעת מחיר</div>${m.number ? `<div class="no">מס׳ <b>${esc(m.number)}</b></div>` : ''}</div>
       </div>
-      <div class="d-to">
-        <div><div class="lbl">לכבוד</div><div class="who">${esc(c.name) || '—'}</div>${cliDet ? `<div class="det">${cliDet}</div>` : ''}</div>
-        <div class="d-dates">${m.date ? `תאריך: <b>${dmy(m.date)}</b>` : ''}${m.valid ? `<br>בתוקף עד: <b>${dmy(m.valid)}</b>` : ''}</div>
+      <div class="m-card">
+        <div><small>עבור</small><b>${P.client}</b>${P.cliDet.length ? `<span>${P.cliDet.join(' · ')}</span>` : ''}</div>
+        <div><small>נושא</small><b>${P.subject || '—'}</b></div>
+        <div><small>תאריך</small><b>${P.date}</b>${P.valid ? `<span>בתוקף עד ${P.valid}</span>` : ''}</div>
       </div>
-      ${m.subject ? `<div class="d-subject">הנדון: ${esc(m.subject)}</div>` : ''}
-      <table class="d-items">
-        <thead><tr><th>#</th><th>תיאור</th><th class="qty">כמות</th><th class="num">מחיר ליח׳</th><th class="num">סה״כ</th></tr></thead>
-        <tbody>${rows.length ? rows.map((r) => `<tr><td>${r.i}</td><td>${esc(r.d)}</td><td class="qty">${r.q.toLocaleString('he-IL')}</td><td class="num">${money(r.p)}</td><td class="num">${money(r.t)}</td></tr>`).join('')
-          : '<tr class="empty"><td colspan="5">כאן יופיעו השורות שתוסיפו</td></tr>'}</tbody>
-      </table>
-      <div class="d-sum">
-        ${disc ? `<div class="r"><span>סכום לפני הנחה</span><span>${money(gross)}</span></div><div class="r"><span>הנחה ${disc}%</span><span>-${money(discAmt)}</span></div>` : ''}
-        ${st.vat === 'none' ? '' : `<div class="r"><span>סכום לפני מע״מ</span><span>${money(before)}</span></div><div class="r"><span>מע״מ 18%</span><span>${money(vat)}</span></div>`}
-        <div class="r tot"><span>סה״כ לתשלום</span><span>${money(total)}</span></div>
+      <div class="m-body">${P.intro}${P.items}${P.sum}${P.notes}${P.close}</div>
+      <div class="m-foot"><span>${P.name}${P.contacts.length ? ' · ' + P.contacts.slice(0, 2).join(' · ') : ''}</span><span class="cr">הופק בחינם ב-DBIZ · b-dbiz.co.il/quote</span></div>`,
+
+    elegant: (P) => `
+      <div class="e-frame"></div>
+      <div class="e-head">${P.logo ? `<img class="e-logo" src="${P.logo}" alt="">` : ''}
+        <div class="e-name">${P.name}</div>
+        <div class="e-orn"><i></i>◆<i></i></div>
+        <div class="e-h">הצעת מחיר</div>${P.subject ? `<div class="e-sub">${P.subject}</div>` : ''}
       </div>
-      ${st.notes.trim() ? `<div class="d-notes"><div class="lbl">הערות ותנאים</div><div class="txt">${esc(st.notes.trim())}</div></div>` : ''}
-      <div class="d-sign-ttl">אישור הלקוח</div>
-      <div class="d-sign"><div>שם</div><div>תאריך</div><div>חתימה</div></div>
-      <div class="d-foot">הופק בחינם במחולל הצעות המחיר של <b>DBIZ</b> · b-dbiz.co.il/quote</div>`;
+      <div class="e-meta">
+        <div><small>לכבוד</small><b>${P.client}</b>${P.cliDet.length ? `<span>${P.cliDet.join(' · ')}</span>` : ''}</div>
+        <div><small>מספר</small><b>${P.no || '—'}</b></div>
+        <div><small>תאריך</small><b>${P.date}</b>${P.valid ? `<span>בתוקף עד ${P.valid}</span>` : ''}</div>
+      </div>
+      <div class="e-body">${P.intro}${P.items}${P.sum}${P.notes}${P.close}</div>
+      ${P.contacts.length ? `<div class="e-foot">${P.contacts.join('&nbsp;&nbsp;◆&nbsp;&nbsp;')}</div>` : ''}${P.credit}`,
+
+    bold: (P) => `
+      <div class="b-wrap">
+        <aside class="b-side">
+          ${P.logo ? `<div class="logo-tile"><img src="${P.logo}" alt=""></div>` : ''}
+          <div class="b-name">${P.name}</div>
+          ${P.contacts.length ? `<div class="b-contacts">${P.contacts.map((x) => `<div>${x}</div>`).join('')}</div>` : ''}
+          <div class="b-block"><small>לכבוד</small><b>${P.client}</b>${P.cliDet.map((x) => `<span>${x}</span>`).join('')}</div>
+          <div class="b-block"><small>תאריך</small><b>${P.date}</b>${P.valid ? `<span>בתוקף עד ${P.valid}</span>` : ''}</div>
+          ${P.no ? `<div class="b-block"><small>מספר הצעה</small><b>${P.no}</b></div>` : ''}
+        </aside>
+        <div class="b-main">
+          <div class="b-h">הצעת<br><span>מחיר</span></div>${P.subject ? `<div class="b-sub">${P.subject}</div>` : ''}
+          ${P.intro}${P.items}${P.sum}${P.notes}${P.close}${P.credit}
+        </div>
+      </div>`,
+
+    soft: (P) => `
+      <i class="s-blob s1"></i><i class="s-blob s2"></i><i class="s-blob s3"></i>
+      <div class="s-head">
+        <div class="s-biz">${P.logo ? `<img class="s-logo" src="${P.logo}" alt="">` : ''}
+          <div><div class="s-name">${P.name}</div>${P.contacts.length ? `<div class="s-meta">${P.contacts.join(' · ')}</div>` : ''}</div></div>
+        <div class="s-pill">הצעת מחיר</div>
+      </div>
+      <div class="s-info">
+        <span class="s-chip">לכבוד <b>${P.client}</b></span>
+        ${P.subject ? `<span class="s-chip">נושא <b>${P.subject}</b></span>` : ''}
+        <span class="s-chip">תאריך <b>${P.date}</b></span>
+        ${P.valid ? `<span class="s-chip">בתוקף עד <b>${P.valid}</b></span>` : ''}
+        ${P.no ? `<span class="s-chip">מס׳ <b>${P.no}</b></span>` : ''}
+      </div>
+      <div class="s-body">${P.intro}${P.items}${P.sum}${P.notes}${P.close}</div>${P.credit}`
+  };
+
+  const paint = (el, tpl, P) => {
+    const [a, b] = PALETTES[st.pal];
+    el.className = 'doc t-' + tpl;
+    el.style.setProperty('--a', a); el.style.setProperty('--b', b);
+    el.innerHTML = BUILD[tpl](P);
+  };
+
+  const doc = $('#doc');
+  let thumbTimer;
+  function render() {
+    save();
+    const P = parts();
+    paint(doc, st.tpl, P);
+    tplsEl.querySelectorAll('.tpl').forEach((b) => b.classList.toggle('on', b.dataset.t === st.tpl));
+    palsEl.querySelectorAll('.pal').forEach((b) => b.classList.toggle('on', +b.dataset.i === st.pal));
+    clearTimeout(thumbTimer);
+    thumbTimer = setTimeout(() => tplsEl.querySelectorAll('.tpl').forEach((b) => paint(b.querySelector('.doc'), b.dataset.t, P)), 200);
     fit();
   }
 
-  /* ---------- scale the A4 page to the column ---------- */
+  /* ---------- scale the A4 page and the thumbnails ---------- */
   const stage = $('#stage'), scaler = $('#scaler');
   function fit() {
     const w = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) * 2;
     const s = Math.min(1, w / 794);
     scaler.style.transform = `scale(${s})`;
     scaler.style.height = doc.offsetHeight * s + 'px';
+    tplsEl.querySelectorAll('.mini').forEach((m) => { m.firstElementChild.style.transform = `scale(${m.clientWidth / 794})`; });
   }
   new ResizeObserver(fit).observe(stage);
+  new ResizeObserver(fit).observe(tplsEl);
 
   /* ---------- new quote ---------- */
   $('#newQ').onclick = () => {
-    if (!confirm('להתחיל הצעה חדשה? פרטי העסק יישמרו, פרטי הלקוח והשורות יתאפסו.')) return;
+    if (!confirm('להתחיל הצעה חדשה? פרטי העסק והעיצוב יישמרו, פרטי הלקוח והפריטים יתאפסו.')) return;
     const n = (parseInt(st.meta.number, 10) || 1000) + 1;
     const fresh = blank();
     Object.assign(st, { client: fresh.client, items: fresh.items, discount: '', meta: { ...fresh.meta, number: String(n) } });
@@ -453,19 +696,18 @@ table.d-items { width: 100%; border-collapse: collapse; margin-top: 14px; }
   };
 
   /* ---------- download (signup once) ---------- */
-  const modal = $('#modal'), form = $('#signup'), mErr = $('#mErr'), mSend = $('#mSend'), dl = $('#dl');
-  const fileName = () => `הצעת מחיר ${st.meta.number || ''} ${st.client.name || ''}`.trim().replace(/[\\/:*?"<>|]/g, '') + '.pdf';
-
   // The browser's own "Save as PDF" keeps Hebrew text perfect and selectable (canvas-based libraries drop spaces in RTL text)
-  const toast = $('#toast');
+  const modal = $('#modal'), form = $('#signup'), mErr = $('#mErr'), mSend = $('#mSend'), dl = $('#dl'), toast = $('#toast');
+  const fileName = () => `הצעת מחיר ${st.meta.number || ''} ${st.client.name || ''}`.trim().replace(/[\\/:*?"<>|]/g, '');
   function download() {
     const title = document.title;
-    document.title = fileName().replace(/\.pdf$/, '');
+    document.title = fileName();
     toast.hidden = false; clearTimeout(download.t); download.t = setTimeout(() => { toast.hidden = true; }, 12000);
     const restore = () => { document.title = title; window.removeEventListener('afterprint', restore); };
     window.addEventListener('afterprint', restore);
     setTimeout(() => window.print(), 60);
   }
+
   dl.onclick = () => { if (st.signed) download(); else { modal.hidden = false; form.elements.name.focus(); } };
   const close = () => { modal.hidden = true; };
   $('#mClose').onclick = close;
