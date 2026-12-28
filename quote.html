@@ -722,7 +722,7 @@ input[dir="ltr"] { text-align: right; }
         <div class="q-sig"><div class="ln"></div><span>${esc(b.owner) || P.name}</span><small>${b.owner ? P.name : 'בברכה'}</small></div>
         <div class="q-sig"><div class="ln"></div><span>אישור הלקוח</span><small>שם · תאריך · חתימה</small></div>
       </div></div>`;
-    P.credit = '<div class="q-credit">הופק בחינם במחולל הצעות המחיר של <b>DBIZ</b> · b-dbiz.co.il/quote<span class="q-pg"></span></div>';
+    P.credit = '<div class="q-credit">הופק במחולל הצעות המחיר של <b>DBIZ</b> · b-dbiz.co.il/quote<span class="q-pg"></span></div>';
     return P;
   }
 
@@ -752,7 +752,7 @@ input[dir="ltr"] { text-align: right; }
         </div>
       </div>`) + `
       <div class="m-body">${flow(F)}</div>
-      <div class="m-foot"><span>${P.name}${P.contacts.length ? ' · ' + P.contacts.slice(0, 2).join(' · ') : ''}</span><span class="cr">הופק בחינם ב-DBIZ · b-dbiz.co.il/quote<span class="q-pg"></span></span></div>`,
+      <div class="m-foot"><span>${P.name}${P.contacts.length ? ' · ' + P.contacts.slice(0, 2).join(' · ') : ''}</span><span class="cr">הופק ב-DBIZ · b-dbiz.co.il/quote<span class="q-pg"></span></span></div>`,
 
     elegant: (P, F, first) => `<div class="e-frame"></div>` + (first ? `
       <div class="e-head">${P.logo ? `<img class="e-logo" src="${P.logo}" alt="">` : ''}
