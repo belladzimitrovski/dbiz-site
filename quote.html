@@ -33,6 +33,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; direction: rtl; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
+#nl-badge-frame, #nl-hud-frame { display: none !important; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- page chrome ---------- */
@@ -120,10 +121,39 @@ input[dir="ltr"] { text-align: right; }
    --a main colour, --b second colour, --as / --bs soft tints.
    ===================================================================== */
 .doc { --as: color-mix(in srgb, var(--a) 9%, #fff); --bs: color-mix(in srgb, var(--b) 38%, #fff);
-  width: 794px; min-height: 1123px; background: #fff; color: #1d2624; font-family: "Heebo", sans-serif; font-size: 14px; line-height: 1.6;
+  width: 794px; height: 1123px; background: #fff; color: #1d2624; font-family: "Heebo", sans-serif; font-size: 14px; line-height: 1.6;
   direction: rtl; position: relative; overflow: hidden; display: flex; flex-direction: column;
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .doc .ltr { direction: ltr; unicode-bidi: isolate; }
+.pages { display: grid; gap: 22px; }
+.q-flow { flex: 1; min-height: 0; overflow: hidden; display: flow-root; }
+.m-body, .e-body, .s-body { display: flex; flex-direction: column; min-height: 0; }
+.b-wrap, .b-main { min-height: 0; }
+.p-cont .q-flow > :first-child { margin-top: 18px; }
+/* continuation pages: same look, smaller header */
+.m-band.m-mini { padding: 24px 56px; }
+.m-mini .m-top { align-items: center; }
+.m-mini .logo-tile { padding: 5px; border-radius: 10px; }
+.m-mini .logo-tile img { max-height: 34px; max-width: 64px; }
+.m-mini .m-name { font-size: 17px; }
+.m-mini .m-h { font-size: 19px; font-weight: 700; }
+.m-mini .m-no { margin-top: 3px; font-size: 12px; }
+.m-mini .m-c2 { width: 90px; height: 90px; top: -40px; left: 200px; }
+.e-head.e-mini { padding-top: 40px; }
+.e-head.e-mini .e-logo { max-height: 34px; margin-bottom: 4px; }
+.e-mini .e-orn { margin: 8px auto 0; font-size: 12px; letter-spacing: 0.08em; color: #8a8170; }
+.e-mini .e-orn i { width: 60px; }
+.b-wrap.b-mini { grid-template-columns: 150px 1fr; }
+.b-mini .b-side { padding: 40px 20px; gap: 14px; }
+.b-mini .logo-tile img { max-height: 40px; max-width: 90px; }
+.b-mini .b-name { font-size: 18px; }
+.b-mini .b-main { padding-top: 40px; }
+.s-head.s-mini { padding-top: 34px; }
+.s-head.s-mini .s-logo { max-height: 38px; }
+.s-mini .s-name { font-size: 18px; }
+.s-mini .s-pill { font-size: 15px; padding: 7px 18px; }
+.p-cont.t-soft .s1 { width: 260px; height: 260px; top: -150px; left: -110px; }
+.p-cont.t-soft .s2 { display: none; }
 .logo-tile { background: #fff; border-radius: 14px; padding: 8px; display: grid; place-items: center; flex: none; }
 .logo-tile img { display: block; max-width: 96px; max-height: 60px; object-fit: contain; }
 
@@ -294,7 +324,10 @@ input[dir="ltr"] { text-align: right; }
   .app { display: block; padding: 0; }
   .stage { background: none; padding: 0; border-radius: 0; }
   .scaler { transform: none !important; height: auto !important; }
-  .scaler .doc { box-shadow: none; min-height: 296mm; }
+  .pages { display: block; }
+  .scaler .doc { box-shadow: none; height: 296.8mm; break-after: page; }
+  .scaler .doc:last-child { break-after: auto; }
+  #pageCount { display: none !important; }
 }
 </style>
 </head>
@@ -396,7 +429,8 @@ input[dir="ltr"] { text-align: right; }
       <button type="button" class="btn ghost" id="newQ">הצעה חדשה</button>
     </div>
     <p class="toast" id="toast" hidden>בחלון שנפתח בחרו ביעד <b>"שמירה כ-PDF"</b> ולחצו "שמירה".</p>
-    <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="doc" id="doc"></div></div></div>
+    <div class="stage" id="stage"><div class="scaler" id="scaler"><div class="pages" id="pages"></div></div></div>
+    <p class="hint" id="pageCount"></p>
     <p class="hint">הפרטים נשמרים רק בדפדפן שלכם ולא נשלחים לשום מקום.</p>
   </div>
 </main>
@@ -671,11 +705,12 @@ input[dir="ltr"] { text-align: right; }
     };
     P.intro = (c.name || st.intro.trim())
       ? `<div class="q-intro">${c.name ? `<span class="hello">שלום ${esc(c.name)},</span>` : ''}${esc(st.intro.trim())}</div>` : '';
-    P.items = `<div class="q-items">${k.rows.length ? k.rows.map((r) => `
+    P.rowList = k.rows.length ? k.rows.map((r) => `
       <div class="q-row"><div class="q-n">${r.i}</div>
         <div><div class="q-t">${esc(r.d)}</div>${r.x.trim() ? `<div class="q-x">${esc(r.x.trim())}</div>` : ''}</div>
         <div class="q-p"><div class="q-tot">${money(r.t)}</div>${r.q !== 1 ? `<div class="q-qp"><span class="ltr">${r.q.toLocaleString('he-IL')} × ${cash(r.p)}</span></div>` : ''}</div>
-      </div>`).join('') : '<div class="q-empty">כאן יופיעו הפריטים שתוסיפו</div>'}</div>`;
+      </div>`) : ['<div class="q-empty">כאן יופיעו הפריטים שתוסיפו</div>'];
+    P.items = `<div class="q-items">${P.rowList.join('')}</div>`;
     const lines = [];
     if (k.disc) lines.push(['לפני הנחה', money(k.gross)], [`הנחה ${k.disc}%`, `<span class="ltr">-</span>${money(k.discAmt)}`]);
     if (st.vat !== 'none') lines.push(['לפני מע״מ', money(k.before)], ['מע״מ 18%', money(k.vat)]);
@@ -687,15 +722,20 @@ input[dir="ltr"] { text-align: right; }
         <div class="q-sig"><div class="ln"></div><span>${esc(b.owner) || P.name}</span><small>${b.owner ? P.name : 'בברכה'}</small></div>
         <div class="q-sig"><div class="ln"></div><span>אישור הלקוח</span><small>שם · תאריך · חתימה</small></div>
       </div></div>`;
-    P.credit = '<div class="q-credit">הופק בחינם במחולל הצעות המחיר של <b>DBIZ</b> · b-dbiz.co.il/quote</div>';
+    P.credit = '<div class="q-credit">הופק בחינם במחולל הצעות המחיר של <b>DBIZ</b> · b-dbiz.co.il/quote<span class="q-pg"></span></div>';
     return P;
   }
 
+  // Each template draws a page shell around a .q-flow box; the content blocks are poured into it page by page.
+  // first = page 1 with the full header, otherwise a continuation page with a small header.
+  const tile = (P) => P.logo ? `<div class="logo-tile"><img src="${P.logo}" alt=""></div>` : '';
+  const flow = (F) => `<div class="q-flow">${F}</div>`;
+  const cont = (P) => `הצעת מחיר${P.no ? ' ' + P.no : ''} · המשך`;
   const BUILD = {
-    modern: (P) => `
+    modern: (P, F, first) => (first ? `
       <div class="m-band"><i class="m-c1"></i><i class="m-c2"></i><i class="m-c3"></i>
         <div class="m-top">
-          <div class="m-biz">${P.logo ? `<div class="logo-tile"><img src="${P.logo}" alt=""></div>` : ''}
+          <div class="m-biz">${tile(P)}
             <div><div class="m-name">${P.name}</div>${P.contacts.length ? `<div class="m-meta">${P.contacts.join(' · ')}</div>` : ''}</div></div>
           <div class="m-title"><div class="m-h">הצעת מחיר</div>${P.no ? `<div class="m-no">מס׳ ${P.no}</div>` : ''}</div>
         </div>
@@ -704,12 +744,17 @@ input[dir="ltr"] { text-align: right; }
         <div><small>עבור</small><b>${P.client}</b>${P.cliDet.length ? `<span>${P.cliDet.join(' · ')}</span>` : ''}</div>
         <div><small>נושא</small><b>${P.subject || '—'}</b></div>
         <div><small>תאריך</small><b>${P.date}</b>${P.valid ? `<span>בתוקף עד ${P.valid}</span>` : ''}</div>
-      </div>
-      <div class="m-body">${P.intro}${P.items}${P.sum}${P.notes}${P.close}</div>
-      <div class="m-foot"><span>${P.name}${P.contacts.length ? ' · ' + P.contacts.slice(0, 2).join(' · ') : ''}</span><span class="cr">הופק בחינם ב-DBIZ · b-dbiz.co.il/quote</span></div>`,
+      </div>` : `
+      <div class="m-band m-mini"><i class="m-c2"></i>
+        <div class="m-top">
+          <div class="m-biz">${tile(P)}<div class="m-name">${P.name}</div></div>
+          <div class="m-title"><div class="m-h">${cont(P)}</div><div class="m-no">עבור ${P.client}</div></div>
+        </div>
+      </div>`) + `
+      <div class="m-body">${flow(F)}</div>
+      <div class="m-foot"><span>${P.name}${P.contacts.length ? ' · ' + P.contacts.slice(0, 2).join(' · ') : ''}</span><span class="cr">הופק בחינם ב-DBIZ · b-dbiz.co.il/quote<span class="q-pg"></span></span></div>`,
 
-    elegant: (P) => `
-      <div class="e-frame"></div>
+    elegant: (P, F, first) => `<div class="e-frame"></div>` + (first ? `
       <div class="e-head">${P.logo ? `<img class="e-logo" src="${P.logo}" alt="">` : ''}
         <div class="e-name">${P.name}</div>
         <div class="e-orn"><i></i>◆<i></i></div>
@@ -719,14 +764,18 @@ input[dir="ltr"] { text-align: right; }
         <div><small>לכבוד</small><b>${P.client}</b>${P.cliDet.length ? `<span>${P.cliDet.join(' · ')}</span>` : ''}</div>
         <div><small>מספר</small><b>${P.no || '—'}</b></div>
         <div><small>תאריך</small><b>${P.date}</b>${P.valid ? `<span>בתוקף עד ${P.valid}</span>` : ''}</div>
-      </div>
-      <div class="e-body">${P.intro}${P.items}${P.sum}${P.notes}${P.close}</div>
+      </div>` : `
+      <div class="e-head e-mini">${P.logo ? `<img class="e-logo" src="${P.logo}" alt="">` : ''}
+        <div class="e-name">${P.name}</div>
+        <div class="e-orn"><i></i>${cont(P)}<i></i></div>
+      </div>`) + `
+      <div class="e-body">${flow(F)}</div>
       ${P.contacts.length ? `<div class="e-foot">${P.contacts.join('&nbsp;&nbsp;◆&nbsp;&nbsp;')}</div>` : ''}${P.credit}`,
 
-    bold: (P) => `
+    bold: (P, F, first) => first ? `
       <div class="b-wrap">
         <aside class="b-side">
-          ${P.logo ? `<div class="logo-tile"><img src="${P.logo}" alt=""></div>` : ''}
+          ${tile(P)}
           <div class="b-name">${P.name}</div>
           ${P.contacts.length ? `<div class="b-contacts">${P.contacts.map((x) => `<div>${x}</div>`).join('')}</div>` : ''}
           <div class="b-block"><small>לכבוד</small><b>${P.client}</b>${P.cliDet.map((x) => `<span>${x}</span>`).join('')}</div>
@@ -735,12 +784,19 @@ input[dir="ltr"] { text-align: right; }
         </aside>
         <div class="b-main">
           <div class="b-h">הצעת<br><span>מחיר</span></div>${P.subject ? `<div class="b-sub">${P.subject}</div>` : ''}
-          ${P.intro}${P.items}${P.sum}${P.notes}${P.close}${P.credit}
+          ${flow(F)}${P.credit}
         </div>
+      </div>` : `
+      <div class="b-wrap b-mini">
+        <aside class="b-side">
+          ${tile(P)}
+          <div class="b-name">${P.name}</div>
+          <div class="b-block"><small>הצעת מחיר${P.no ? ' ' + P.no : ''}</small><b>המשך</b><span>עבור ${P.client}</span></div>
+        </aside>
+        <div class="b-main">${flow(F)}${P.credit}</div>
       </div>`,
 
-    soft: (P) => `
-      <i class="s-blob s1"></i><i class="s-blob s2"></i><i class="s-blob s3"></i>
+    soft: (P, F, first) => `<i class="s-blob s1"></i><i class="s-blob s2"></i><i class="s-blob s3"></i>` + (first ? `
       <div class="s-head">
         <div class="s-biz">${P.logo ? `<img class="s-logo" src="${P.logo}" alt="">` : ''}
           <div><div class="s-name">${P.name}</div>${P.contacts.length ? `<div class="s-meta">${P.contacts.join(' · ')}</div>` : ''}</div></div>
@@ -752,23 +808,69 @@ input[dir="ltr"] { text-align: right; }
         <span class="s-chip">תאריך <b>${P.date}</b></span>
         ${P.valid ? `<span class="s-chip">בתוקף עד <b>${P.valid}</b></span>` : ''}
         ${P.no ? `<span class="s-chip">מס׳ <b>${P.no}</b></span>` : ''}
-      </div>
-      <div class="s-body">${P.intro}${P.items}${P.sum}${P.notes}${P.close}</div>${P.credit}`
+      </div>` : `
+      <div class="s-head s-mini">
+        <div class="s-biz">${P.logo ? `<img class="s-logo" src="${P.logo}" alt="">` : ''}<div class="s-name">${P.name}</div></div>
+        <div class="s-pill">${cont(P)}</div>
+      </div>`) + `
+      <div class="s-body">${flow(F)}</div>${P.credit}`
   };
 
-  const paint = (el, tpl, P) => {
+  const colour = (el) => {
     const [a, b] = allPals()[st.pal] || PALETTES[0];
-    el.className = 'doc t-' + tpl;
     el.style.setProperty('--a', a); el.style.setProperty('--b', b);
-    el.innerHTML = BUILD[tpl](P);
+  };
+  // thumbnails: page 1 only, everything poured in and clipped
+  const paint = (el, tpl, P) => {
+    colour(el); el.className = 'doc t-' + tpl;
+    el.innerHTML = BUILD[tpl](P, P.intro + P.items + P.sum + P.notes + P.close, true);
   };
 
-  const doc = $('#doc');
+  const blocks = (P) => [
+    P.intro && { h: P.intro },
+    ...P.rowList.map((h) => ({ h, item: true })),
+    { h: P.sum }, P.notes && { h: P.notes }, { h: P.close }
+  ].filter(Boolean);
+  const toNode = (h) => { const tp = document.createElement('template'); tp.innerHTML = h.trim(); return tp.content.firstElementChild; };
+
+  const pagesEl = $('#pages');
+  function layout(P) {
+    pagesEl.innerHTML = '';
+    const newPage = (first) => {
+      const el = document.createElement('div');
+      colour(el); el.className = 'doc t-' + st.tpl + (first ? '' : ' p-cont');
+      el.innerHTML = BUILD[st.tpl](P, '', first);
+      pagesEl.appendChild(el);
+      return el.querySelector('.q-flow');
+    };
+    let fl = newPage(true), box = null;
+    const over = () => fl.scrollHeight > fl.clientHeight + 1;
+    for (const b of blocks(P)) {
+      const node = toNode(b.h);
+      const put = () => {
+        if (b.item) {
+          if (!box) { box = document.createElement('div'); box.className = 'q-items'; fl.appendChild(box); }
+          box.appendChild(node);
+        } else { box = null; fl.appendChild(node); }
+      };
+      put();
+      const alone = fl.childElementCount === 1 && (!b.item || box.childElementCount === 1);
+      if (over() && !alone && pagesEl.childElementCount < 40) {
+        node.remove();
+        if (box && !box.childElementCount) box.remove();
+        fl = newPage(false); box = null; put();
+      }
+    }
+    const pages = pagesEl.children, n = pages.length;
+    [...pages].forEach((p, i) => p.querySelectorAll('.q-pg').forEach((s) => { s.textContent = n > 1 ? ` · עמוד ${i + 1} מתוך ${n}` : ''; }));
+    $('#pageCount').textContent = n > 1 ? `ההצעה משתרעת על ${n} עמודים` : '';
+  }
+
   let thumbTimer;
   function render() {
     save();
     const P = parts();
-    paint(doc, st.tpl, P);
+    layout(P);
     tplsEl.querySelectorAll('.tpl').forEach((b) => b.classList.toggle('on', b.dataset.t === st.tpl));
     drawPals();
     clearTimeout(thumbTimer);
@@ -776,13 +878,13 @@ input[dir="ltr"] { text-align: right; }
     fit();
   }
 
-  /* ---------- scale the A4 page and the thumbnails ---------- */
+  /* ---------- scale the A4 pages and the thumbnails ---------- */
   const stage = $('#stage'), scaler = $('#scaler');
   function fit() {
     const w = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) * 2;
     const s = Math.min(1, w / 794);
     scaler.style.transform = `scale(${s})`;
-    scaler.style.height = doc.offsetHeight * s + 'px';
+    scaler.style.height = pagesEl.offsetHeight * s + 'px';
     tplsEl.querySelectorAll('.mini').forEach((m) => { m.firstElementChild.style.transform = `scale(${m.clientWidth / 794})`; });
   }
   new ResizeObserver(fit).observe(stage);
@@ -847,7 +949,8 @@ input[dir="ltr"] { text-align: right; }
   });
 
   render();
-  document.fonts && document.fonts.ready.then(fit);
+  // page breaks depend on the real font metrics
+  document.fonts && document.fonts.ready.then(render);
 })();
 </script>
 </body>
