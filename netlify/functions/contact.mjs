@@ -39,11 +39,15 @@ export default async (req) => {
   const phone = clip(body.phone, 40);
   const email = clip(body.email, 160);
   const message = clip(body.message, 4000);
-  const fromChat = clip(body.source, 40) === 'DBIZ Chat';
+  const source = clip(body.source, 40);
+  const fromChat = source === 'DBIZ Chat';
+  const fromQuote = source === 'DBIZ Quote Tool';
   if (!name || (!phone && !email)) return json(400, { ok: false, error: 'name and a phone or email are required' });
 
   const when = new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' });
-  const title = fromChat ? 'שאלה מהצ׳אט באתר' : 'פנייה חדשה מהאתר';
+  const title = fromQuote ? 'נרשם חדש למחולל הצעות המחיר' : fromChat ? 'שאלה מהצ׳אט באתר' : 'פנייה חדשה מהאתר';
+  const messageLabel = fromQuote ? 'פרטים' : fromChat ? 'השאלה' : 'מה קורה בעסק';
+  const origin = fromQuote ? 'מחולל הצעות המחיר' : fromChat ? 'הצ׳אט' : 'טופס צרו קשר';
   const html = `
 <div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#ffffff;border:1px solid #e3e6e1;border-radius:16px">
   <h2 style="margin:0 0 4px;color:#0b6e70;font-size:20px">${title}</h2>
@@ -52,12 +56,12 @@ export default async (req) => {
     ${row('שם', name)}
     ${row('טלפון', phone)}
     ${row('מייל', email)}
-    ${row(fromChat ? 'השאלה' : 'מה קורה בעסק', message)}
+    ${row(messageLabel, message)}
   </table>
-  <p style="margin:22px 0 0;color:#5f6d69;font-size:12px">נשלח מ${fromChat ? 'הצ׳אט' : 'טופס צרו קשר'} באתר b-dbiz.co.il</p>
+  <p style="margin:22px 0 0;color:#5f6d69;font-size:12px">נשלח מ${origin} באתר b-dbiz.co.il</p>
 </div>`;
   const text = [`${title} (${when})`, `שם: ${name}`, phone && `טלפון: ${phone}`, email && `מייל: ${email}`,
-    message && `${fromChat ? 'השאלה' : 'מה קורה בעסק'}: ${message}`].filter(Boolean).join('\n');
+    message && `${messageLabel}: ${message}`].filter(Boolean).join('\n');
 
   const mail = {
     from: process.env.RESEND_FROM || DEFAULT_FROM,
